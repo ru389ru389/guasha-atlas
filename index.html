@@ -36,7 +36,8 @@ nav button[aria-current=page]{background:#fff;color:#4a0d18;font-weight:700}
 .seg{display:flex;background:#6b1a27;border-radius:10px;flex:1 1 150px}
 .seg button{flex:1;background:none;color:#f6d3ce;padding:6px 8px}.seg button[aria-pressed=true]{background:#fff;color:#4a0d18;font-weight:700}
 #zoom{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#zoom button{padding:6px 0;font-size:15px;white-space:nowrap;background:#6b1a27;color:#fbe3df}#zoom button[aria-pressed=true]{background:#fff;color:#4a0d18;font-weight:700}
-#fig{display:block;width:100%;height:min(56vh,560px);touch-action:manipulation}
+#fig{display:block;width:100%;height:min(56vh,560px);touch-action:pan-y;user-select:none;-webkit-user-select:none}#fig.pan{touch-action:none;cursor:grab}#fig.drag{cursor:grabbing}
+#figw{position:relative}#zm{position:absolute;right:0;bottom:4px;display:grid;gap:6px}#zm button{width:46px;padding:0;background:#fff;color:#4a0d18;font-weight:700;font-size:20px}#zm #zre{font-size:14px}
 .body{fill:#7d2733}.m{fill:#d4545a;stroke:#4a0d18;stroke-width:1.2;cursor:pointer;transition:fill .15s}
 .m.dp{fill:#ee8d7c}.m.off{fill:#97353f;pointer-events:none;stroke-width:.8}.m:hover{fill:#f0757a}
 .m.on{fill:var(--hot)!important}.m.ok{fill:#5fd3a4!important}.m.no{fill:#fff!important}
@@ -52,7 +53,7 @@ nav button[aria-current=page]{background:#fff;color:#4a0d18;font-weight:700}
 <section id="stage" aria-label="人體肌肉圖"><div>
 <div class="bar"><div class="seg" id="side"><button data-s="b">背面</button><button data-s="f">正面</button></div><div class="seg" id="layer"><button data-l="0">淺層</button><button data-l="1">深層</button></div></div>
 <div id="zoom"></div>
-<svg id="fig" role="group" aria-label="可點選的肌肉"></svg>
+<div id="figw"><svg id="fig" role="group" aria-label="可點選、可拖移縮放的肌肉圖"></svg><div id="zm"><button data-zm="in" aria-label="放大">＋</button><button data-zm="out" aria-label="縮小">－</button><button data-zm="re" id="zre">還原</button></div></div>
 <div id="cap" aria-live="polite"></div>
 </div></section>
 
@@ -87,7 +88,18 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 #sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 32px;margin-top:22px}
 #sym article{border-top:3px solid var(--red);padding-top:12px}#sym h3{font-size:21px}#sym p{margin:6px 0 10px}#sym .rf{font-size:15px;margin:12px 0 0;color:var(--dim)}
 </style>
-<h2>客人說哪裡不舒服？</h2><p style="margin-top:8px">依序列出值得先觸診的肌肉，點名稱看位置和刮法。這是找方向用的，不是診斷。</p><div id="sym"></div></main>
+<style>
+#sy{background:var(--deep);border-radius:14px;padding:12px;margin-top:16px;max-width:560px;margin-inline:auto}
+#sys button[aria-pressed=true]{color:#4a0d18}#syb{position:relative;margin-top:10px}#syb svg{display:block;width:100%;height:auto}
+#syb button{position:absolute;width:27%;min-height:42px;padding:3px 2px;transform:translateY(-50%);font-size:14px;line-height:1.2;font-weight:500;background:#6b1a27;color:#fff;border-radius:8px}
+#syb button.l{left:0}#syb button.r{right:0}#syb button[aria-pressed=true]{background:var(--hot);color:#2a0a10;font-weight:700}
+#syb .m{pointer-events:none;fill:#b8474f}#syb .dot{cursor:pointer}
+#syp{max-width:560px;margin:18px auto 0}#syp h3{font-size:24px;font-weight:900}#syp p{margin:6px 0 10px}#syp .rf{font-size:15px;color:var(--dim);margin:12px 0 0}
+@media(min-width:900px){#syw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}#syp{margin-top:16px;margin-inline:0}}
+</style>
+<h2>客人說哪裡不舒服？</h2><p style="margin-top:8px">點人身上或旁邊的按鈕，看值得先觸診的肌肉和影片。這是找方向用的，不是診斷。</p>
+<div id="syw"><div id="sy"><div class="seg" id="sys"><button data-ss="b">背面</button><button data-ss="f">正面</button></div><div id="syb"></div></div><div id="syp" aria-live="polite"></div></div>
+<h2 style="font-size:26px;margin-top:40px">全部症狀</h2><div id="sym"></div></main>
 
 <main id="v-sha" class="wrap" hidden>
 <style>
@@ -273,9 +285,9 @@ b|ach|42,757 55,757 54,790 43,790|48,760 48,784
 b|plan|33,793 62,793 67,814 33,814|48,796 48,811`
 .split('\n').map(l=>{const[a,id,p,g]=l.split('|');return{s:a,id,p:p.split(' ').map(q=>q.split(',').map(Number)),g:g.split(' ').map(q=>q.split(',').map(Number))}});
 const BODY=['25,104 25,138 44,152 78,163 98,178 99,215 77,236 72,270 61,325 65,360 77,405 80,445 40,456 0,454 0,104',
-'76,165 100,173 113,200 116,250 124,300 135,330 148,375 155,425 166,452 168,480 158,502 146,498 138,466 135,430 117,382 103,336 90,286 80,235',
+'76,165 100,173 113,200 116,250 124,300 135,330 148,375 154,418 157,436 148,442 138,438 134,424 117,382 103,336 90,286 80,235',
 '0,444 40,440 80,425 87,480 85,540 73,602 71,632 78,680 72,735 62,775 65,800 70,817 30,817 37,780 34,735 25,690 27,634 24,596 8,520'].map(s=>s.split(' ').map(q=>q.split(',').map(Number)));
-const Z=[['全身',[-180,8,360,820]],['頭頸',[-80,18,160,170]],['肩背',[-125,120,250,190]],['手臂',[60,150,120,360]],['腰臀',[-100,290,200,190]],['大腿',[-100,420,200,220]],['小腿',[-95,605,190,220]]];
+const Z=[['全身',[-180,-6,360,834]],['頭頸',[-85,-6,170,194]],['肩背',[-125,120,250,190]],['手臂',[60,150,120,360]],['腰臀',[-100,290,200,190]],['大腿',[-100,420,200,220]],['小腿',[-95,605,190,220]]];
 const zr=[1,2,2,3,4,5,6];
 const smooth=p=>{const n=p.length,k=.16;let d=`M${p[0]}`;for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+=`C${b[0]+(c[0]-a[0])*k},${b[1]+(c[1]-a[1])*k} ${c[0]-(e[0]-b[0])*k},${c[1]-(e[1]-b[1])*k} ${c}`}return d+'Z'};
 
@@ -283,6 +295,49 @@ let st={v:'map',s:'b',l:0,z:0,id:'trapu',q:'',mode:0},Q=null,mem={};
 try{mem=JSON.parse(localStorage.getItem('muscle-mem')||'{}')||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('muscle-mem',JSON.stringify(mem))}catch(e){}};
 
+// 手：正面有掌紋，背面沒有
+const hst=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const handSvg=f=>`<g pointer-events="none" transform="translate(146.5 431) rotate(-13) scale(.6) translate(-49 0)"><path class="body" d="M36-6C35 12 26 22 26 38L26 64Q48 74 71 62L71 36C70 22 62 12 62-6Z"/>${['M31.5 62L28 86','M42.5 66L41 98','M54 66L55 103','M65 62L69 95'].map(d=>hst(d,'#7d2733',10.5)).join('')}${hst('M66 32Q80 40 86 58','#7d2733',12.5)}${f?['M28 53Q46 50 57 62','M69 51Q52 47 33 39','M69 49Q46 42 50 14'].map(d=>hst(d,'#e0757a',2)).join(''):''}</g>`;
+// 正面的腳：腳趾、指甲、腳背筋線（背面維持腳跟）
+const LEGF=BODY[2].filter(p=>p[1]<760).flatMap(p=>p[0]===72&&p[1]===735?[p,[60,770],[56,786],[43,786],[38,770]]:[p]);
+const TOE=[[33,89,9.5,12,4],[49.5,91,6.3,10,-3],[62,88.5,5.9,9.2,-8],[73,84.5,5.5,8.3,-14],[83,79,5,7.3,-22]],ell=(x,y,a,b,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} ${x} ${y})" fill="${c}"/>`;
+const FOOT=`<g pointer-events="none" transform="translate(11 770) scale(.75 .48)"><path class="body" d="M38-6C38 18 34 34 28 50C23 64 21 76 24 86L88 78C87 64 77 48 69 34C64 22 63 8 63-6Z"/>${TOE.map(q=>ell(...q,'#7d2733')).join('')}${hst('M42 84L42 94M55.8 84L56.2 94M67.3 81L68.5 90.5M77.7 76.5L79.5 84','#2a0710',1.7)}${TOE.map(([x,y,a,b,r])=>ell(x+Math.sin(-r*Math.PI/180)*b*.35,y+b*.38,a*.56,b*.36,r,'#f0b0a6')).join('')}${hst('M47 34Q42 54 37 72M51 34Q51 54 51 74M55 34Q59 54 63 72M58 34Q67 52 74 68','#e0757a',1.5)}</g>`;
+const HEAD='<ellipse class="body" cx="-46" cy="68" rx="6" ry="12"/><ellipse class="body" cx="46" cy="68" rx="6" ry="12"/><ellipse class="body" cx="0" cy="60" rx="45" ry="53"/>';
+// 背面的頭骨（畫一半再鏡射）：頂骨、顳骨乳突、枕骨、人字縫、枕外隆凸、上項線；SAG 是矢狀縫
+const OCC='<g pointer-events="none" fill="none" stroke="#ab4049" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M-.3 11C24 11 40 32 41 56Q41 68 38.5 77Q40 86 36 96Q32 101 30 96C27 101 23 103 18 105L-.3 107Z" fill="#8d303d" stroke="none"/><path d="M0 40l4 1.5 1.5 4 4 1 1.5 4.5 4 1.5 1 4.5 4 2 1.5 4.5 4 2 1.5 4.5 3.5 2 2 4M0 11C24 11 40 32 41 56Q41 68 38.5 77Q40 86 36 96Q32 101 30 95M32.5 78L39 76.5"/><path d="M0 86Q13 79 22 84.5T34 87" stroke-width="1.7"/><path d="M0 81.5a5 4.5 0 0 1 0 9Z" fill="#ab4049" stroke="none"/></g>';
+const KNEE='<g pointer-events="none" transform="translate(49.5 611) scale(.88) translate(-45 -607)" stroke="#dc8480" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M42.5 617L43.5 629M48.5 617L47.500 629" fill="none"/><path d="M45 596.500Q52.500 595.500 54 602Q54 610 46.500 618Q45 619 43.500 618Q36 610 36 602Q37.500 595.500 45 596.500Z" fill="#bd5f5f"/><path d="M40 601.500Q45 599.500 50 601.500" fill="none"/></g>';
+const SAG='<path pointer-events="none" d="M0 11l1.3 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3 2.6 3-2.6 3L0 40" fill="none" stroke="#ab4049" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
+// 正面的眼球與嘴唇，疊在頭骨上
+const EYL='<g pointer-events="none">'+[-16.5,16.5].map(x=>`<circle cx="${x}" cy="61.5" r="8" fill="#f1cdbf"/><circle cx="${x}" cy="62" r="4.2" fill="#a8434c"/><circle cx="${x}" cy="62" r="2" fill="#4a0d18"/><circle cx="${x+1.5}" cy="60.4" r="1" fill="#fff"/><path d="M${x-8.6} 60.5Q${x} 54.500 ${x+8.6} 60.5L${x+8} 55Q${x} 48.500 ${x-8} 55Z" fill="#8d303d"/><path d="M${x-8.6} 60.5Q${x} 54.500 ${x+8.6} 60.5" fill="none" stroke="#ab4049" stroke-width="1.4" stroke-linecap="round"/>`).join('')+'<path d="M-11 90Q-5 86-2.500 86.500 0 88 2.500 86.500 5 86 11 90 5 91 0 91-5 91-11 90Z" fill="#c04a52"/><path d="M-10 91Q0 92.500 10 91 5 97 0 97-5 97-10 91Z" fill="#d4545a"/></g>';
+// 正面的頭骨（畫一半再鏡射）：額骨、眼窩、鼻骨開口、顴骨、下頜骨
+const SKF='<g pointer-events="none" fill="none" stroke="#ab4049" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-.3 11C24 11 40 32 40 52C40 60 37 63 37 68C37 88 27 104 12 109L-.3 110Z" fill="#8d303d" stroke="none"/><ellipse cx="16.5" cy="61" rx="12" ry="10.5" fill="#742330"/><path d="M-.3 65C4 69 7 76 5 80L-.3 79Z" fill="#742330" stroke="none"/><path d="M0 65C4 69 7 76 5 80L0 79"/><path d="M0 11C24 11 40 32 40 52C40 60 37 63 37 68C37 88 27 104 12 109L0 110M28 54Q34 52 38 45M28 68Q33 70 37 68M25 71Q23 80 12 83M37 74Q30 80 27 92M4 99Q8 97 12 99M47 60q4 6 1 13"/></g>';
+
+// 拖移與縮放
+let vw=[...Z[0][1]],lz=-1,fz=0;
+function setV(){const f=$('#fig'),A=Z[0][1];f.setAttribute('viewBox',vw.join(' '));f.classList.toggle('pan',vw[2]<A[2]-1||vw[3]<A[3]-1);$('#zre').disabled=!f.classList.contains('pan');$('#zre').style.opacity=$('#zre').disabled?.45:1}
+function moved(){fz=1;$$('#zoom button').forEach(b=>b.setAttribute('aria-pressed',false))}
+function fit(){const A=Z[0][1],cx=Math.min(A[0]+A[2],Math.max(A[0],vw[0]+vw[2]/2)),cy=Math.min(A[1]+A[3],Math.max(A[1],vw[1]+vw[3]/2));vw[0]=cx-vw[2]/2;vw[1]=cy-vw[3]/2}
+const at=(x,y)=>new DOMPoint(x,y).matrixTransform($('#fig').getScreenCTM().inverse());
+function zoomBy(k,x,y){const A=Z[0][1],n=Math.max(vw[2]/k,vw[3]/k);
+ if(vw[2]/k>=A[2]||vw[3]/k>=A[3]){st.z=0;lz=-1;draw();return}
+ if(n<50)k=Math.max(vw[2],vw[3])/50;
+ const p=at(x,y);vw=[p.x-(p.x-vw[0])/k,p.y-(p.y-vw[1])/k,vw[2]/k,vw[3]/k];fit();setV();moved()}
+{const f=$('#fig'),P=new Map();let hit=0,sx=0,sy=0;
+ const mid=()=>{const[a,b]=[...P.values()];return{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}};
+ const pan=(dx,dy)=>{const k=f.getScreenCTM().a;vw[0]-=dx/k;vw[1]-=dy/k;fit();setV();moved()};
+ f.addEventListener('pointerdown',e=>{if(e.button)return;if(!P.size){hit=0;sx=e.clientX;sy=e.clientY}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size>1)hit=1});
+ addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;
+  if(P.size===2){const a=mid();P.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=mid();if(f.classList.contains('pan'))pan(b.x-a.x,b.y-a.y);if(a.d>10&&b.d>10)zoomBy(b.d/a.d,b.x,b.y);return}
+  if(P.size>2||!f.classList.contains('pan'))return;
+  if(!hit&&Math.hypot(e.clientX-sx,e.clientY-sy)<7)return;
+  hit=1;f.classList.add('drag');pan(e.clientX-o.x,e.clientY-o.y);P.set(e.pointerId,{x:e.clientX,y:e.clientY})});
+ const end=e=>{P.delete(e.pointerId);if(!P.size)f.classList.remove('drag')};
+ addEventListener('pointerup',end);addEventListener('pointercancel',end);
+ f.addEventListener('click',e=>{if(hit){e.stopPropagation();e.preventDefault();hit=0}},true);
+ f.addEventListener('touchmove',e=>{if(e.touches.length>1||f.classList.contains('pan'))e.preventDefault()},{passive:false});
+ for(const t of['gesturestart','gesturechange'])f.addEventListener(t,e=>e.preventDefault());
+ f.addEventListener('wheel',e=>{if(e.deltaY>0&&!f.classList.contains('pan')&&!e.ctrlKey)return;e.preventDefault();zoomBy(Math.exp(-e.deltaY*(e.ctrlKey?.01:.002)),e.clientX,e.clientY)},{passive:false});
+}
 function draw(){
  const quiz=st.v==='quiz',hi=quiz?(Q&&Q.show):st.id;
  const shapes=S.filter(x=>x.s===st.s).sort((a,b)=>by[a.id].d-by[b.id].d).filter(x=>st.l||!by[x.id].d);
@@ -292,15 +347,15 @@ function draw(){
   if(x.id===hi)c+=' on';if(quiz&&Q&&Q.done){if(x.id===Q.m.id)c+=' ok';else if(x.id===Q.pick)c+=' no'}
   const d=smooth(x.p);
   return`<path class="${c}" data-id="${x.id}" d="${d}">${quiz?'':`<title>${m.zh}</title>`}</path><path class="fib" d="${d}" fill="url(#p${an})"/>${x.id===hi&&!quiz&&x.id!=='pop'?`<path class="arw" marker-end="url(#ah)" d="M${rev&&BACK[x.id]?b:a}L${rev&&BACK[x.id]?a:b}"/>`:''}`};
- const half=BODY.map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+shapes.map(one).join('')+(st.s==='f'?'<ellipse cx="45" cy="607" rx="9" ry="11" fill="#f1cdbf"/>':'');
+ const half=(st.s==='f'?[BODY[0],BODY[1],LEGF]:BODY).map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+(st.s==='f'?FOOT:'')+handSvg(st.s==='f')+(st.s==='b'?OCC:SKF+KNEE)+shapes.map(one).join('');
  const pats=Object.keys(angs).map(a=>`<pattern id="p${a}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M0 2.5H5" stroke="#4a0d18" stroke-opacity=".28" stroke-width=".8"/></pattern>`).join('');
- const face=st.s==='f'?'<path d="M-20 62q7-5 14 0M6 62q7-5 14 0M0 66l-4 18h7M-9 97q9 5 18 0" stroke="#4a0d18" stroke-width="2" fill="none" stroke-linecap="round"/>':'';
- const f=$('#fig');f.setAttribute('viewBox',Z[st.z][1].join(' '));
- f.innerHTML=`<defs>${pats}<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2a0a10"/></marker></defs><ellipse class="body" cx="0" cy="66" rx="36" ry="47"/><ellipse class="body" cx="37" cy="70" rx="5" ry="11"/><ellipse class="body" cx="-37" cy="70" rx="5" ry="11"/>${face}<g>${half}</g><g transform="scale(-1 1)">${half}</g>`;
+ const face=st.s==='f'?EYL:SAG;
+ const f=$('#fig');if(lz!==st.z){vw=[...Z[st.z][1]];lz=st.z;fz=0}setV();
+ f.innerHTML=`<defs>${pats}<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2a0a10"/></marker></defs>${HEAD}<g>${half}</g><g transform="scale(-1 1)">${half}</g>${face}`;
  $$('#side button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.s));
  $$('#layer button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===st.l));
- $$('#zoom button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.z));
- $('#stage').classList.toggle('qz',quiz);const free=!quiz||!Q||Q.k===1||Q.done;$('.bar').hidden=$('#zoom').hidden=!free;$('#fig').style.display=quiz&&Q&&Q.k===2&&!Q.done?'none':'';
+ $$('#zoom button').forEach((b,i)=>b.setAttribute('aria-pressed',!fz&&i===st.z));
+ $('#stage').classList.toggle('qz',quiz);const free=!quiz||!Q||Q.k===1||Q.done;$('.bar').hidden=$('#zoom').hidden=!free;$('#figw').style.display=quiz&&Q&&Q.k===2&&!Q.done?'none':'';
  const m=by[st.id];
  $('#cap').innerHTML=quiz?`<div><b>${!Q?'':Q.done?(Q.ok?'答對了，':'答案是')+Q.m.zh:['黃色這條是什麼肌肉？',`點出「${Q.m.zh}」`,`哪一條負責${Q.m.act}？`][Q.k]}</b><span>${!Q?'':Q.done?(Q.k===1&&!Q.ok?`你點到的是${by[Q.pick].zh}，綠色才是正確位置`:'綠色是正確位置'):Q.k===1?'直接點圖，可切換正反面、深淺層和放大':Q.k===2?'從下面選，答完會標出位置':'從下面選名稱'}</span></div>`:`<div><b>${m.zh}</b><span>${shapes.some(x=>x.id===st.id)?st.id==='pop'?'這裡不直接刮':rev&&BACK[st.id]?'箭頭是消水腫的回刮方向':'箭頭是順刮方向':'這條在另一面或另一層'}</span></div><div class="cb">${BACK[st.id]?`<button class="rv" aria-pressed="${!!rev}">${rev?'看順刮':'看回刮'}</button>`:''}<button class="go">看詳細</button></div>`;
 }
@@ -317,7 +372,7 @@ function list(){
 }
 function pick(id,move){
  if(id!==st.id)rev=0;st.id=id;const m=by[id];
- if(move){const o=S.filter(x=>x.id===id);if(!o.some(x=>x.s===st.s))st.s=o[0].s;if(id==='gast')st.s='b';st.l=m.d;const y=o.find(x=>x.s===st.s).p[0],b=Z[st.z][1];if(st.z&&(y[1]<b[1]||y[1]>b[1]+b[3]||y[0]<b[0]))st.z=0}
+ if(move){const o=S.filter(x=>x.id===id);if(!o.some(x=>x.s===st.s))st.s=o[0].s;if(id==='gast')st.s='b';st.l=m.d;const y=o.find(x=>x.s===st.s).p[0],b=vw;if((st.z||fz)&&(y[1]<b[1]||y[1]>b[1]+b[3]||y[0]<b[0]||y[0]>b[0]+b[2])){st.z=0;lz=-1}}
  draw();info();list();
 }
 const SY=[['肩頸僵硬','trapu lev subocc pecmi','坐姿前傾的人，胸前也要一起處理。','手麻無力、走路不穩時先就醫。'],
@@ -453,12 +508,24 @@ $('#pt').innerHTML=[['紛亂、沒有規律','思緒多、性子急、做事同�
 ['舊傷的痧','顏色較暗，單看一次很難判斷，要有前後照片對比。','Q8pcuNXLedM,腰部舊傷的痧,2:56;LvLj9PNEe4Y,陳年舊傷會進步嗎,3:00']].map(p=>`<details><summary>${p[0]}</summary><p>${p[1]}</p><div class="vl">${vc(p[2])}</div></details>`).join('');
 $('#sv').innerHTML=vc('a45EB5I9Ydw,5種常見痧種,1:00;a4R3ciOdxbM,痧不是越深越好,0:47;uVoEibN59cY,肝膽脾胃痧圖分析,0:58;uGNqqodR_i8,科學刮痧的八部思維,47:24;3oHZdSWZfaU,什麼是疲勞痧,1:00:51');
 let sz='sh';
-function sha(){const z=SZ.find(x=>x.id===sz),half=BODY.map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+SZ.filter(x=>x.s===z.s).map(x=>`<path class="z${x.id===sz?' on':''}" data-sz="${x.id}" d="${smooth(x.p)}"><title>${x.n}</title></path>`).join('');
- const f=$('#sfig');f.setAttribute('viewBox','-150 12 300 460');f.innerHTML=`<ellipse class="body" cx="0" cy="66" rx="36" ry="47"/><g>${half}</g><g transform="scale(-1 1)">${half}</g>`;
+function sha(){const z=SZ.find(x=>x.id===sz),half=BODY.map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+handSvg(z.s==='f')+(z.s==='b'?OCC:SKF)+SZ.filter(x=>x.s===z.s).map(x=>`<path class="z${x.id===sz?' on':''}" data-sz="${x.id}" d="${smooth(x.p)}"><title>${x.n}</title></path>`).join('');
+ const f=$('#sfig');f.setAttribute('viewBox','-150 -6 300 478');f.innerHTML=`${HEAD}<g>${half}</g><g transform="scale(-1 1)">${half}</g>${z.s==='f'?EYL:SAG}`;
  $('#zk').innerHTML=SZ.map(x=>`<button data-sz="${x.id}" aria-pressed="${x.id===sz}">${x.n}</button>`).join('');
  const row=(a,b)=>b?`<div><dt>${a}</dt><dd>${b}</dd></div>`:'';
  $('#zi').innerHTML=`<h3>${z.n}</h3><dl>${row('姿勢與循環',z.b)+row('反射區說法',z.f)+row('情緒說法',z.e)+row('老師建議',z.d)}</dl><h3 style="font-size:18px;font-weight:700">個案講解</h3><div class="vl">${vc(z.v)}</div><p style="font-size:14px;color:var(--dim)">反射區和情緒說法出自老師個人的判讀系統，只當背景認識，不拿來判斷客人的健康。</p>`}
 sha();
+// 症狀人像：症狀編號|面|側|按鈕文字|按鈕高度|身上的點
+const SB=[[2,'b','l','後腦緊、頭痛',60,-14,84],[1,'b','l','落枕、轉頭卡',185,-22,130],[3,'b','l','膏肓痛',310,-38,214],[5,'b','l','手肘外側痛',435,-126,335],[9,'b','l','臀痛、腿後麻',560,-42,432],[0,'b','r','肩頸僵硬',110,50,160],[8,'b','r','下背痠痛',330,14,345],[12,'b','r','腿後緊',520,44,545],[13,'b','r','小腿緊、抽筋',665,50,680],[16,'b','r','腳跟、足底痛',790,48,802],
+[4,'f','l','手舉高會痛',190,-94,186],[7,'f','l','手麻',450,-150,466],[10,'f','l','膝蓋前側痛',610,-50,608],[15,'f','l','腳踝常扭到',765,-58,772],[6,'f','r','手肘內側痛',330,107,332],[11,'f','r','跑步膝外側痛',570,74,592],[14,'f','r','小腿水腫',700,54,690]];
+let sy=0,ss='b';
+function symp(){
+ const on=SY[sy][1].split(' '),F=ss==='f',sh=S.filter(x=>x.s===ss&&(!by[x.id].d||on.includes(x.id))).sort((a,b)=>by[a.id].d-by[b.id].d||on.includes(a.id)-on.includes(b.id)).map(x=>`<path class="m${on.includes(x.id)?' on':''}" d="${smooth(x.p)}"/>`).join('');
+ const half=(F?[BODY[0],BODY[1],LEGF]:BODY).map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+(F?FOOT:'')+handSvg(F)+(F?SKF+KNEE:OCC)+sh;
+ const L=SB.filter(b=>b[1]===ss),e=b=>b[2]==='l'?-174:174;
+ $('#syb').innerHTML=`<svg viewBox="-380 -6 760 842" role="img" aria-label="${F?'正面':'背面'}人體與症狀位置">${HEAD}<g>${half}</g><g transform="scale(-1 1)">${half}</g>${F?EYL:SAG}${L.map(b=>{const a=b[0]===sy;return`<g class="dot" data-sy="${b[0]}"><path d="M${e(b)} ${b[4]}L${b[5]} ${b[6]}" stroke="${a?'#ffd84a':'#f3c9c4'}" stroke-width="${a?5:2.5}" ${a?'':'opacity=".75"'}/><circle cx="${b[5]}" cy="${b[6]}" r="30" fill="transparent"/><circle cx="${b[5]}" cy="${b[6]}" r="${a?13:9}" fill="${a?'#ffd84a':'#fff'}" stroke="#4a0d18" stroke-width="3"/></g>`}).join('')}</svg>`+L.map(b=>`<button class="${b[2]}" data-sy="${b[0]}" style="top:${(b[4]+6)/8.42}%" aria-pressed="${b[0]===sy}">${b[3]}</button>`).join('');
+ $$('#sys button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ss===ss));
+ $('#syp').innerHTML=$('#sym').children[sy].innerHTML}
+symp();
 
 const MODES=['看圖選名稱','看名稱點位置','看作用選肌肉'];
 const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
@@ -466,10 +533,10 @@ function ask(){
  const last=Q&&Q.m.id,pool=M.filter(m=>m.id!==last&&!(st.mode===2&&/組織/.test(m.nv))).flatMap(m=>Array(Math.max(1,4-(mem[m.id]||0))).fill(m)),m=rnd(pool);
  const near=mix(M.filter(x=>x.id!==m.id&&x.act!==m.act)).sort((a,b)=>Math.abs(a.r-m.r)-Math.abs(b.r-m.r)).slice(0,5);
  Q={k:st.mode,m,show:st.mode===0?m.id:null,opt:mix([m,...mix(near).slice(0,3)]).map(x=>x.id),done:0,pick:null};
- if(Q.k===0)face();else if(Q.k===1){st.z=0;st.l=m.d;st.s=S.find(x=>x.id===m.id).s}
+ if(Q.k===0)face();else if(Q.k===1){st.z=0;lz=-1;st.l=m.d;st.s=S.find(x=>x.id===m.id).s}
  paint();
 }
-function face(){const o=S.filter(x=>x.id===Q.m.id);st.s=(o.find(x=>x.s==='b'&&Q.m.id==='gast')||o[0]).s;st.l=Q.m.d;st.z=[1,2,2,3,4,5,6][Q.m.r]}
+function face(){const o=S.filter(x=>x.id===Q.m.id);st.s=(o.find(x=>x.s==='b'&&Q.m.id==='gast')||o[0]).s;st.l=Q.m.d;st.z=[1,2,2,3,4,5,6][Q.m.r];lz=-1}
 function answer(id){
  if(!Q||Q.done)return;Q.done=1;Q.pick=id;const ok=id===Q.m.id;Q.ok=ok;
  mem[Q.m.id]=ok?Math.min(3,(mem[Q.m.id]||0)+1):0;save();
@@ -492,8 +559,9 @@ function view(v,keep){
 const go=v=>{if(location.hash.slice(1)===v)view(v);else location.hash=v};
 $('#zoom').innerHTML=Z.map((z,i)=>`<button data-z="${i}">${z[0]}</button>`).join('');
 document.addEventListener('click',e=>{
- const t=e.target.closest('button,[data-id],[data-sz]');if(!t)return;const d=t.dataset;
- if(d.v)go(d.v);else if(d.sz){sz=d.sz;sha()}else if('vk' in d){vk=d.vk;vids()}else if(d.s){st.s=d.s;draw()}else if(d.l){st.l=+d.l;draw()}else if(d.z){st.z=+d.z;draw()}
+ const t=e.target.closest('button,[data-id],[data-sz],[data-sy]');if(!t)return;const d=t.dataset;
+ if(d.v)go(d.v);else if(d.zm){if(d.zm==='re'){st.z=0;lz=-1;draw()}else{const b=$('#fig').getBoundingClientRect();zoomBy(d.zm==='in'?1.5:1/1.5,b.left+b.width/2,b.top+b.height/2)}}
+ else if(d.ss){ss=d.ss;if(!SB.some(b=>b[0]===sy&&b[1]===ss))sy=SB.find(b=>b[1]===ss)[0];symp()}else if(d.sy){sy=+d.sy;symp()}else if(d.sz){sz=d.sz;sha()}else if('vk' in d){vk=d.vk;vids()}else if(d.s){st.s=d.s;draw()}else if(d.l){st.l=+d.l;draw()}else if(d.z){st.z=+d.z;lz=-1;draw()}
  else if(d.id){if(st.v==='quiz'){if(Q.k===1)answer(d.id)}else pick(d.id)}
  else if(d.go){pick(d.go,1);if(st.v!=='map')go('map');else scrollTo({top:0,behavior:'smooth'})}
  else if(d.mode){st.mode=+d.mode;ask()}else if(d.a)answer(d.a)
