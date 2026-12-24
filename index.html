@@ -150,7 +150,7 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 </style>
 <h2>運動刮痧怎麼刮</h2>
 <p style="margin-top:8px">依黃卉君物理治療師公開的運動刮痧說明整理。</p>
-<div class="cols"><section><h3>基本原則</h3><ul><li>身體基本上<b>都可以刮</b>，下面「刮之前先問、先看」列的狀況除外</li><li><b>見紅痧就收</b>，不用刮到深色</li><li><b>脖子大動脈</b>：學過才能刮，沒學過不要碰</li></ul></section>
+<div class="cols"><section><h3>基本原則</h3><ul><li>身體基本上<b>都可以刮</b>，下面「刮之前先問、先看」列的狀況除外</li><li><b>油一定要塗夠</b>，要油亮油亮；刮到變乾就補油。MGA 提醒，油不夠會傷害皮膚，造成纖維化</li><li><b>見紅痧就收</b>，不用刮到深色</li><li><b>脖子大動脈</b>：學過才能刮，沒學過不要碰</li></ul></section>
 <section><h3>方向</h3><ul><li><b>由上往下</b>順刮</li><li><b>由內往外</b>刮，從身體中線往兩側</li><li><b>離心方向</b>刮，四肢由近端往手腳末端</li><li><b>消水腫</b>：前臂、小腿這些離心臟較遠的地方，可以往回刮</li></ul></section>
 <section><h3>MGA 一定要刮到的地方</h3><ul><li><b>肩峰</b>：刮肩頸一定要刮過肩峰，不停在肩膀中間</li><li><b>鎖骨</b>：可以刮，盤面平貼、放輕</li><li><b>脊椎</b>：一定要刮。MGA 的觀念是脊椎為人體循環中樞，這裡暢通，全身循環才會好</li><li><b>膝窩、肘窩</b>：都要刮過去，促進四肢循環；血管神經較淺，盤面平貼、放輕</li><li><b>其他骨頭</b>：肩胛棘、髂前上棘、坐骨、膝蓋骨和下面的肌腱、脛骨都會刮，不硬磨</li></ul></section>
 <section><h3>跟其他刮痧的差別</h3><ul>
@@ -159,7 +159,7 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 <li><b>內臟刮痧</b>：以神經節反射部位為主，會出痧</li></ul></section>
 <section><h3>力道</h3><ul><li>目標是微痠，不是痛</li><li>很緊的人一開始可能沒感覺，慢慢加到有痠感就停在那裡</li><li>對方一直皺眉或喊痛，就是太大力</li><li>邊刮邊問，結束後也問</li></ul></section>
 <section><h3>時間和頻率</h3><ul><li>小範圍 3–5 分鐘，單一部位最多 10 分鐘</li><li>可以每天做；若像滾完滾筒那樣痠，休息 1–2 天</li><li>選手先告知賽程和訓練，再調整手法</li></ul></section>
-<section><h3>動作和刮後</h3><ul><li>同一方向反覆刮，油要夠，避免乾刮破皮</li><li>有出痧可以熱敷，不塗涼膏</li><li>年長者的腿：躺著刮，用較厚的無痛盤，有紅就好</li><li>床調到合適高度，自己不要一直彎腰</li><li>關節卡住的五十肩，先請物理治療師評估</li></ul></section></div>
+<section><h3>動作和刮後</h3><ul><li>同一方向反覆刮，不乾刮</li><li>有出痧可以熱敷，不塗涼膏</li><li>年長者的腿：躺著刮，用較厚的無痛盤，有紅就好</li><li>床調到合適高度，自己不要一直彎腰</li><li>關節卡住的五十肩，先請物理治療師評估</li></ul></section></div>
 <h2 style="margin-top:44px;font-size:28px">刮之前先問、先看</h2>
 <section class="stop"><h3>不刮，請客人先就醫</h3><ul>
 <li>單側小腿腫、熱、壓痛：可能是深層靜脈栓塞</li>
@@ -372,7 +372,7 @@ function draw(){
 function info(){
  const m=by[st.id],row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
  $('#info').innerHTML=`<h2>${m.zh}<small lang="en">${m.en}</small></h2><div class="tags"><span>${R[m.r]}</span><span>${m.d?'深層':'淺層'}</span>${m.feel.split('、').map(f=>`<span>${f}</span>`).join('')}</div>
- <div class="gua"><h3>怎麼刮</h3><p>${m.gua}</p><p class="dose">見紅痧就收，刮到微痠就好。小範圍 3–5 分鐘，單一部位最多 10 分鐘。</p></div>${BACK[m.id]?`<div class="say"><h3>消水腫可以往回刮</h3><p style="margin-bottom:0">${BACK[m.id]}，力道放輕。只有一側腫、發熱或壓痛時不刮，先就醫。</p></div>`:''}<p class="src">${SRC[m.id]===1?'步驟依黃卉君公開的肩頸手法整理':SRC[m.id]===3?'依 MGA 手法整理，細部道數請對照影片和 MGA 課程':SRC[m.id]===2?'重點出自黃卉君的運動刮痧問答，方向依「由上往下、由內往外、離心」原則':'方向依「由上往下、由內往外、離心」原則，細部位置和道數請對照下方影片和 MGA 課程'}</p>${WHY[m.id]?`<div class="say"><h3>為什麼要刮這裡</h3><p style="margin-bottom:0">${WHY[m.id]}</p></div>`:''}<div class="warn"><h3>注意</h3><p>${m.care}</p></div>${vfor(m)}
+ <div class="gua"><h3>怎麼刮</h3><p>${m.gua}</p><p class="dose">油塗到油亮油亮再刮，乾了就補。見紅痧就收，刮到微痠就好。小範圍 3–5 分鐘，單一部位最多 10 分鐘。</p></div>${BACK[m.id]?`<div class="say"><h3>消水腫可以往回刮</h3><p style="margin-bottom:0">${BACK[m.id]}，力道放輕。只有一側腫、發熱或壓痛時不刮，先就醫。</p></div>`:''}<p class="src">${SRC[m.id]===1?'步驟依黃卉君公開的肩頸手法整理':SRC[m.id]===3?'依 MGA 手法整理，細部道數請對照影片和 MGA 課程':SRC[m.id]===2?'重點出自黃卉君的運動刮痧問答，方向依「由上往下、由內往外、離心」原則':'方向依「由上往下、由內往外、離心」原則，細部位置和道數請對照下方影片和 MGA 課程'}</p>${WHY[m.id]?`<div class="say"><h3>為什麼要刮這裡</h3><p style="margin-bottom:0">${WHY[m.id]}</p></div>`:''}<div class="warn"><h3>注意</h3><p>${m.care}</p></div>${vfor(m)}
  <dl>${row('怎麼摸',m.find)+row('作用',m.act)+row('起點',m.o)+row('止點',m.i)+row('神經',m.nv)}</dl>
  <div class="say"><h3>跟客人可以這樣說</h3><p>${m.say}</p><button id="cp">複製這段</button></div>`;
 }
