@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>刮痧肌肉圖鑑</title>
+<meta name="claude:search" content="給運動刮痧師用的互動式肌肉圖鑑。點人體正面或背面的肌肉，看起止點、作用、觸診方法、刮拭方向和注意事項；每個部位附 MGA筋鑑康刮痧 YouTube 教學影片連結；也能從不舒服的部位反查肌肉，並用測驗練習認位置；另有黃卉君公開痧圖判讀的整理，可依背部區域和痧種查詢。深酒紅底的人體肌肉圖，類似解剖學圖譜加單字卡。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="互動式刮痧肌肉圖鑑。個人學習整理，非 MGA 官方教材。">
+<meta property="og:title" content="刮痧肌肉圖鑑">
+<meta property="og:description" content="點肌肉看刮拭方向、症狀反查、痧圖整理和測驗。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b080c);--ink:light-dark(#2a0a10,#fbe9e6);--dim:light-dark(#75484e,#d0a3a3);--line:light-dark(#ecd5d3,#4d2229);--soft:light-dark(#fdeeec,#2c1016);--red:light-dark(#b3202f,#ff8a83);--deep:#4a0d18;--hot:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:32px;line-height:1.15;font-weight:900}h3{font-size:18px;font-weight:700}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:10px;cursor:pointer;background:var(--soft);padding:6px 14px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.scroll>*{flex:none}
+.wrap{max-width:1200px;margin:auto;padding:28px 16px 56px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);color:#fff;padding:14px 16px 10px}
+header h1{font-size:24px;font-weight:900;line-height:1.2}header p{font-size:14px;line-height:1.4;color:#f3c9c4;margin:2px auto 8px}
+header>*{max-width:1168px;margin-inline:auto}
+nav{display:flex;gap:4px}nav button{flex:1 1 auto;background:none;color:#f3c9c4;padding:6px 4px;font-weight:500;white-space:nowrap}
+nav button[aria-current=page]{background:#fff;color:#4a0d18;font-weight:700}
+</style>
+<header><h1>刮痧肌肉圖鑑</h1><p>個人學習整理，非 MGA 官方教材</p>
+<nav aria-label="功能"><button data-v="map">肌肉圖</button><button data-v="symptom">症狀</button><button data-v="sha">痧圖</button><button data-v="video">影片</button><button data-v="quiz">測驗</button><button data-v="care">原則</button></nav></header>
+
+<style>
+#stage{background:var(--deep);color:#fff}
+#stage>div{max-width:1200px;margin:auto;padding:4px 16px 12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.seg{display:flex;background:#6b1a27;border-radius:10px;flex:1 1 150px}
+.seg button{flex:1;background:none;color:#f6d3ce;padding:6px 8px}.seg button[aria-pressed=true]{background:#fff;color:#4a0d18;font-weight:700}
+#zoom{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#zoom button{padding:6px 0;font-size:15px;white-space:nowrap;background:#6b1a27;color:#fbe3df}#zoom button[aria-pressed=true]{background:#fff;color:#4a0d18;font-weight:700}
+#fig{display:block;width:100%;height:min(56vh,560px);touch-action:manipulation}
+.body{fill:#7d2733}.m{fill:#d4545a;stroke:#4a0d18;stroke-width:1.2;cursor:pointer;transition:fill .15s}
+.m.dp{fill:#ee8d7c}.m.off{fill:#97353f;pointer-events:none;stroke-width:.8}.m:hover{fill:#f0757a}
+.m.on{fill:var(--hot)!important}.m.ok{fill:#5fd3a4!important}.m.no{fill:#fff!important}
+.fib{pointer-events:none}.arw{stroke:#2a0a10;stroke-width:3;fill:none;pointer-events:none;stroke-linecap:round}
+#cap{display:flex;gap:12px;align-items:center;min-height:52px;justify-content:space-between}
+#cap b{font-size:20px;line-height:1.25;display:block}#cap span{color:#f3c9c4;font-size:14px}
+#cap .cb{display:flex;gap:8px;flex:none}#cap button{background:var(--hot);color:#2a0a10;font-weight:700;flex:none}
+#stage.qz>div{display:flex;flex-direction:column}#stage.qz #cap{order:-1}#stage.qz #fig{height:min(40vh,460px)}
+#cap button.rv{background:#fff;color:#4a0d18}
+@media(min-width:760px){#duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#duo #stage{position:sticky;top:0}#duo #fig{height:calc(100vh - 210px);min-height:380px}#duo #cap button.go{display:none}}
+</style>
+<div id="duo">
+<section id="stage" aria-label="人體肌肉圖"><div>
+<div class="bar"><div class="seg" id="side"><button data-s="b">背面</button><button data-s="f">正面</button></div><div class="seg" id="layer"><button data-l="0">淺層</button><button data-l="1">深層</button></div></div>
+<div id="zoom"></div>
+<svg id="fig" role="group" aria-label="可點選的肌肉"></svg>
+<div id="cap" aria-live="polite"></div>
+</div></section>
+
+<style>
+#info h2 small{display:block;font-size:16px;font-weight:500;color:var(--dim);margin-top:6px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 18px}.tags span{background:var(--soft);border-radius:6px;padding:2px 10px;font-size:14px}
+.gua{background:var(--red);color:light-dark(#fff,#2a0a10);border-radius:14px;padding:16px;margin-bottom:12px}
+.dose{margin-top:8px!important;font-weight:700}.src{font-size:14px;color:var(--dim);margin:0 0 14px}.src::before{content:'來源：'}
+.warn{background:var(--hot);color:#2a0a10;border-radius:14px;padding:14px 16px;margin-bottom:18px}
+dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}dt{color:var(--dim)}dd{margin:0}
+.say{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:18px}.say p{margin:4px 0 10px}
+#q{width:100%;min-height:48px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;font-size:16px;margin:10px 0}
+#list h3{margin:18px 0 8px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#2a0a10)}
+.idx{border-top:1px solid var(--line);padding-top:22px;margin-top:8px}.idx h2{font-size:24px}
+</style>
+<main id="v-map" class="wrap"><div id="info"></div>
+<div class="idx"><h2>全部肌肉</h2><input id="q" type="search" placeholder="搜尋名稱、英文、不舒服的地方" aria-label="搜尋肌肉"><div id="list"></div></div></main>
+
+<main id="v-quiz" class="wrap" hidden>
+<style>
+#qz{margin-top:14px}.ans{display:grid;gap:10px}.ans button{text-align:left;font-weight:500;min-height:52px}
+.ans .ok{background:#5fd3a4;color:#06281b}.ans .no{background:var(--hot);color:#2a0a10}
+.fb{margin:14px 0}.next{background:var(--red);color:light-dark(#fff,#2a0a10);font-weight:700;width:100%;min-height:52px;margin-top:12px}
+.prog{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--red)}
+#stat{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+<div class="chips" id="mode"></div><div id="qz"></div><div id="stat"></div></main>
+</div>
+
+<main id="v-symptom" class="wrap" hidden>
+<style>
+#sym{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 32px;margin-top:22px}
+#sym article{border-top:3px solid var(--red);padding-top:12px}#sym h3{font-size:21px}#sym p{margin:6px 0 10px}#sym .rf{font-size:15px;margin:12px 0 0;color:var(--dim)}
+</style>
+<h2>客人說哪裡不舒服？</h2><p style="margin-top:8px">依序列出值得先觸診的肌肉，點名稱看位置和刮法。這是找方向用的，不是診斷。</p><div id="sym"></div></main>
+
+<main id="v-sha" class="wrap" hidden>
+<style>
+.note{background:var(--hot);color:#2a0a10;border-radius:14px;padding:14px 16px;margin:14px 0 20px}
+#sg{display:grid;gap:18px}@media(min-width:760px){#sg{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+#sfig{display:block;width:100%;height:min(46vh,460px);background:var(--deep);border-radius:14px}
+.z{fill:#d4545a;stroke:#4a0d18;stroke-width:1.5;cursor:pointer}.z.on{fill:var(--hot)}
+#zk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}#zk button{padding:6px 2px;font-size:15px}
+#zk button[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#2a0a10);font-weight:700}
+#zi h3{font-size:24px;font-weight:900}#zi dl{margin:10px 0 14px}
+#v-sha .sec{font-size:26px;margin:40px 0 6px}
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 32px}
+.kinds article{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.kinds i{width:44px;height:44px;border-radius:50%}.kinds b{font-size:18px}.kinds small{font-size:14px;color:var(--dim);margin-left:6px}.kinds p{margin-top:2px}
+#v-sha ul,#v-sha ol{margin:8px 0 0;padding-left:1.3em}#v-sha li{margin:7px 0}
+#v-sha details{margin-top:10px}#v-sha summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--red);justify-content:space-between;border-top:1px solid var(--line)}#v-sha summary::after{content:'＋'}#v-sha details[open] summary::after{content:'－'}
+</style>
+<h2>痧圖怎麼看</h2>
+<p style="margin-top:8px">整理自黃卉君老師公開的痧圖分析影片說明、MGA 官網和報導。</p>
+<div class="note"><b>這是老師的經驗判讀，不是醫學診斷。</b>目前沒有找到能驗證痧色或部位可判斷疾病的獨立研究。不要用痧圖告訴客人有什麼病；持續不舒服就請客人就醫。</div>
+<div id="sg"><div><svg id="sfig" role="group" aria-label="可點選的痧圖區域"></svg><div id="zk"></div></div><div id="zi" aria-live="polite"></div></div>
+<h2 class="sec">痧種</h2><p>輕、中、重度依 MGA 官網分類。色塊只是示意，不是實際照片。</p><div class="kinds" id="kd" style="margin-top:12px"></div>
+<p style="margin-top:12px;font-size:15px;color:var(--dim)">官網另列青紫痧、焦黑痧、痧經、痧塊、黑點痧結晶（重度），以及血痧、過敏痧（特殊），但沒有公開說明意義。</p>
+<h2 class="sec">出痧型態</h2><div id="pt"></div>
+<h2 class="sec">判讀順序</h2><ol><li>先確認不是硬刮出來的。用蠻力刮出的痧，老師認為沒有判讀價值</li><li>看顏色：越深暗，她解讀為傷得越深或越久，不是排毒越多</li><li>看形狀：點、珠、塊、紛亂，推想是撞擊、長期用力還是姿勢</li><li>看位置和左右差異，對照肌肉、關節和慣用手</li><li>問生活：工作姿勢、睡眠、運動、舊傷、衣褲鬆緊</li><li>跟上一次的照片比，光線和角度要一致</li></ol>
+<p style="margin-top:10px">運動刮痧本來就不追求出痧，痧少不要為了看痧圖而加重力道。</p>
+<h2 class="sec">跟客人怎麼說</h2><div class="cols"><section style="margin-top:8px"><h3>可以說</h3><ul><li>「這邊顏色比較深，最近是不是常用這隻手？」</li><li>「腰這裡有一條痕跡，褲頭會不會太緊？」</li><li>「跟上次比，肩膀這邊淡一些。」</li></ul></section><section style="margin-top:8px"><h3>不要說</h3><ul><li>「你的肝、子宮、心臟有問題」</li><li>「你有三高」或「你有息肉」</li><li>評論客人的個性、家庭、感情或卡到陰</li></ul></section></div>
+<div class="note"><b>這些情況請客人就醫：</b>沒刮也常有瘀青或小紅點、輕輕刮就大片瘀血、痧超過兩週沒退、流血不易止住，或痧色旁合併腫脹、發熱、水泡。</div>
+<h2 class="sec">完整講解影片</h2><div class="vl" id="sv"></div></main>
+
+<main id="v-video" class="wrap" hidden>
+<style>
+.vl{display:grid;gap:10px;margin:10px 0 18px}#vids .vl{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.vl a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;background:var(--soft);color:var(--ink);text-decoration:none;border-radius:12px;padding:10px 12px;min-height:60px}
+.vl a::before{content:"";width:52px;height:38px;border-radius:8px;background:var(--red) linear-gradient(#fff,#fff) center/0 0 no-repeat;clip-path:none}
+.vl a{position:relative}.vl a::after{content:"";position:absolute;left:32px;top:50%;margin-top:-8px;border-left:14px solid #fff;border-block:8px solid transparent}
+.vl b{display:block;font-weight:700;line-height:1.4}.vl small{display:block;font-size:14px;color:var(--dim);line-height:1.45;margin-top:2px}
+#vids h3{font-size:21px;margin-top:26px;border-top:3px solid var(--red);padding-top:12px}#info .vh{margin-top:4px}
+</style>
+<h2>MGA 刮痧影片</h2><p style="margin-top:8px">影片都來自 <a href="https://www.youtube.com/@mgatw" style="color:var(--red)">MGA筋鑑康刮痧 YouTube 頻道</a>，點了會開啟 YouTube。部位是依影片標題和說明配對的。</p>
+<div class="chips" id="vk" style="margin-top:16px"></div><div id="vids"></div></main>
+
+<main id="v-care" class="wrap" hidden>
+<style>
+#v-care section{margin-top:28px}#v-care ul{margin:8px 0 0;padding-left:1.2em}#v-care li{margin:7px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}#v-care .stop{background:var(--hot);color:#2a0a10;border-radius:14px;padding:18px}
+#v-care a{color:var(--red)}
+</style>
+<h2>運動刮痧怎麼刮</h2>
+<p style="margin-top:8px">依黃卉君物理治療師公開的運動刮痧說明整理。</p>
+<div class="cols"><section><h3>方向</h3><ul><li><b>由上往下</b>順刮</li><li><b>由內往外</b>刮，從身體中線往兩側</li><li><b>離心方向</b>刮，四肢由近端往手腳末端</li><li><b>消水腫</b>：前臂、小腿這些離心臟較遠的地方，可以往回刮</li></ul></section>
+<section><h3>跟其他刮痧的差別</h3><ul>
+<li><b>運動刮痧</b>：做淺、深筋膜層，不追求出痧，痛感較輕，較不影響隔天訓練</li>
+<li><b>肌理性刮痧</b>：做到肌肉層，會出痧，用痧判讀緊繃狀態</li>
+<li><b>內臟刮痧</b>：以神經節反射部位為主，會出痧</li></ul></section>
+<section><h3>力道</h3><ul><li>目標是微痠，不是痛</li><li>很緊的人一開始可能沒感覺，慢慢加到有痠感就停在那裡</li><li>對方一直皺眉或喊痛，就是太大力</li><li>邊刮邊問，結束後也問</li></ul></section>
+<section><h3>時間和頻率</h3><ul><li>小範圍 3–5 分鐘，單一部位最多 10 分鐘</li><li>可以每天做；若像滾完滾筒那樣痠，休息 1–2 天</li><li>選手先告知賽程和訓練，再調整手法</li></ul></section>
+<section><h3>動作和刮後</h3><ul><li>同一方向反覆刮，油要夠，避免乾刮破皮</li><li>有出痧可以熱敷，不塗涼膏</li><li>年長者的腿：躺著刮，用較厚的無痛盤，有紅就好</li><li>床調到合適高度，自己不要一直彎腰</li><li>關節卡住的五十肩，先請物理治療師評估</li></ul></section></div>
+<h2 style="margin-top:44px;font-size:28px">刮之前先問、先看</h2>
+<section class="stop"><h3>不刮，請客人先就醫</h3><ul>
+<li>單側小腿腫、熱、壓痛：可能是深層靜脈栓塞</li>
+<li>大小便控制異常、會陰麻木、腿部無力持續加重</li>
+<li>胸痛、喘，或痛延伸到左臂、下巴</li>
+<li>突發劇烈頭痛，或頸痛合併暈眩、複視、口齒不清</li>
+<li>發燒合併背痛、夜間痛醒、不明原因體重下降</li>
+<li>剛受傷就變形、無法承重，疑似骨折或肌肉斷裂</li></ul></section>
+<div class="cols"><section><h3>這些部位避開</h3><ul>
+<li>傷口、濕疹、感染、曬傷、未退的痧和瘀青</li><li>靜脈曲張、不明腫塊、近期手術疤痕</li><li>頸前方和側面的頸動脈搏動處</li><li>腋窩、手肘內側、鼠蹊、膝窩正中：血管神經較淺</li><li>骨突不硬刮：棘突、肩胛棘、髂嵴、脛骨前緣（頸椎中線可平貼輕刮）</li></ul></section>
+<section><h3>這些客人先確認，必要時問過醫師</h3><ul>
+<li>服用抗凝血或抗血小板藥、凝血功能異常</li><li>懷孕</li><li>糖尿病感覺變差、周邊神經病變</li><li>骨質疏鬆、長期用類固醇、皮膚很薄</li><li>癌症治療中、淋巴水腫、免疫力低下</li><li>雙腳水腫但原因不明，或有心臟、腎臟、肝臟疾病</li></ul></section>
+<section><h3>安全提醒</h3><ul>
+<li>骨突附近減壓</li><li>客人說刺、麻、電就停，換位置或減壓</li><li>器具每位客人之間清潔消毒，避免血液體液傳染</li></ul></section>
+<section><h3>資料說明</h3><p style="margin-top:8px">刮法原則參考 <a href="https://str-health.com/article/780">黃卉君的運動刮痧問答</a> 和 <a href="https://mgataiwan.com/services/12">MGA 服務說明</a>；肩頸步驟參考 <a href="https://www.ctee.com.tw/news/20231017700014-430905">《科學刮痧修復全書》書摘</a> 和落枕手法報導；影片來自 MGA 頻道，依標題和說明配對，沒有逐支看過內容。痧圖頁整理自頻道個案影片的說明欄、<a href="https://mgataiwan.com/mga-guasha/10">MGA 痧種介紹</a> 和 <a href="https://health.ltn.com.tw/article/breakingnews/4873764">報導</a>，就醫提醒是依一般安全常識另外加的。全身方向依運動刮痧「由上往下、由內往外、離心」的原則；其他部位的細部步驟沒有逐條對照她的教材，請以 MGA 課程為準。起止點、作用、神經和安全提醒依一般解剖與臨床常識整理。人體圖是簡化示意，不能當精確解剖圖。器具消毒可參考 <a href="https://pubmed.ncbi.nlm.nih.gov/22863649/">刮痧與拔罐安全規範論文（2012）</a>。</p></section></div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=['頭頸','肩背','胸腹','手臂','腰臀','大腿','小腿足'];
+// id,中文,英文,區,深層,起點,止點,作用,神經,怎麼摸,刮法,注意,常見不適,對客人說
+const M=`subocc|枕下肌群|Suboccipitals|0|1|第一、二頸椎|枕骨下緣|頭後仰、微調頭部轉動|枕下神經（C1）|仰躺，指腹放在後腦勺骨頭下緣，輕點頭時會感到細小收縮|坐姿上油，盤面平貼，從髮際線中間往下直刮到肩頸交接處，再刮頸椎兩側，一樣直直往下|往下刮，不往前推；客人的頭一直晃就是太大力。頸椎上段旁有椎動脈，不深壓、不快速轉頭|後腦緊、頭痛、眼睛痠|後腦下方這幾條小肌肉，盯螢幕時會一直出力，所以容易緊到頭。
+scm|胸鎖乳突肌|Sternocleidomastoid|0|0|胸骨柄、鎖骨內側|耳後乳突|頭轉向對側、側彎、低頭|副神經、C2–C3|頭轉向另一邊，頸側會浮出一條斜繩，可用手指輕捏起|由耳後往鎖骨方向，極輕短刮，或改用手指捏放|前內側緊鄰頸動脈和頸靜脈，不重壓、不可兩側同時壓|落枕、頭痛、頭暈沉|脖子側邊這條負責轉頭，低頭看手機久了會縮短變緊。
+scal|斜角肌|Scalenes|0|1|頸椎橫突|第一、二肋骨|頸側彎、吸氣時提肋骨|頸神經 C3–C8|在胸鎖乳突肌後方、鎖骨上方，深吸氣時會變硬|由上往下極輕帶過，以放鬆皮膚筋膜為主|臂神經叢從中間穿過；手發麻立刻停|頸側緊、手臂麻、胸悶緊|這裡的肌肉中間有往手臂走的神經，太緊時手可能會麻，所以我會很輕。
+trapu|斜方肌上束|Upper trapezius|0|0|枕骨、項韌帶|鎖骨外側三分之一、肩峰|聳肩、肩胛上旋、頭側彎|副神經、C3–C4|肩頸交界最厚的那一條，可用手捏起；聳肩時明顯變硬|坐姿，由內往外單一方向刮，要刮過肩膀最外側的尖端；一道一道往下排，直到肩胛棘的高度|頸部減輕、盤面平貼往下；經過肩峰骨頭時減壓，避開鎖骨|肩頸僵硬、太陽穴痛|肩膀這條會幫忙撐住手臂，緊張或打字聳肩時它都在加班。
+lev|提肩胛肌|Levator scapulae|0|1|第一到四頸椎橫突|肩胛骨內上角|提肩胛、頸側彎與同側轉頭|肩胛背神經、C3–C5|先找肩胛骨內上角，往上內方摸到一條有彈性的帶子|坐姿，由髮際線往下，分兩段刮到肩胛內上角；最後在附著點輕刮幾次|附著點通常最痛，只能輕刮；頸側段也要放輕|落枕、轉頭卡住、肩胛上角痛|轉頭會卡通常跟這條有關，它從脖子一直拉到肩胛骨上角。
+trapm|斜方肌中束|Middle trapezius|1|0|第七頸椎到第三胸椎|肩峰、肩胛棘|肩胛後收|副神經、C3–C4|夾緊肩胛，摸兩肩胛之間偏上的橫向肌肉|接在上斜方肌之後，由內往外橫刮，一道一道往下到肩胛棘的高度|避開棘突與肩胛棘|上背痠、圓肩|這塊負責把肩膀往後收，駝背時它被拉長，所以痠。
+trapl|斜方肌下束|Lower trapezius|1|0|第四到十二胸椎|肩胛棘內側|肩胛下壓、上旋|副神經、C3–C4|趴著手斜上舉成 Y 字，摸肩胛內下方斜向的肌肉|由脊椎旁往外刮，一道一道往下排到下胸椎|避開棘突；肋骨處減壓|中背痠、手舉高不順|這塊幫肩胛穩定，手舉高的時候特別需要它。
+rhom|菱形肌|Rhomboids|1|1|第七頸椎到第五胸椎|肩胛骨內緣|肩胛後收、下旋|肩胛背神經（C4–C5）|手背放腰後讓肩胛翹起，在內緣與脊椎間摸斜向纖維|由脊椎旁斜向下往肩胛內緣，內緣旁可短刮|在斜方肌深層，不必用力壓到肋骨痛|膏肓痛、肩胛內側痠|你說的膏肓痛大多在這裡，常是胸口太緊，把它一直往前拉。
+supra|棘上肌|Supraspinatus|1|1|肩胛骨棘上窩|肱骨大結節|手臂外展起始、穩定肩關節|肩胛上神經（C5–C6）|摸肩胛棘上方的凹槽，手稍微往外張時會收縮|由肩胛內上往肩峰，沿凹槽橫向刮|肩峰下方肌腱處放輕；夜間痛或抬不起手建議就醫|手抬高會痛、肩外側痠|手剛抬起來那一下是它在啟動，一直舉手工作會讓它過勞。
+infra|棘下肌|Infraspinatus|1|0|肩胛骨棘下窩|肱骨大結節|肩外旋、穩定肩關節|肩胛上神經（C5–C6）|肩胛棘下方整片，手肘貼身往外轉時會變硬|由肩胛內緣往肩後外側，同一方向分幾道刮|避開肩胛棘；此處較敏感，由輕開始|肩前深處痛、手臂外側痠|痛雖然在肩膀前面，但源頭常在後面這塊旋轉肌。
+tmin|小圓肌|Teres minor|1|0|肩胛骨外緣上段|肱骨大結節下部|肩外旋|腋神經（C5–C6）|在棘下肌下緣、腋後方，外旋時收縮|由肩胛外緣往外，短刮到肩後外側|靠近腋窩處有腋神經，輕刮|肩後痠、投球後不適|這條小肌肉幫手臂煞車，投球、打羽球很吃它。
+tmaj|大圓肌|Teres major|1|0|肩胛骨下角|肱骨小結節嵴|肩內收、內旋、後伸|下肩胛下神經（C5–C6）|捏腋窩後方那片肉，靠肩胛下角的厚束|由肩胛下角旁往外，刮到腋後下緣|不刮進腋窩|手舉高卡、腋後緊|這條太緊，手就很難完全舉直。
+lat|闊背肌|Latissimus dorsi|1|0|下六節胸椎、胸腰筋膜、髂嵴|肱骨結節間溝|肩內收、內旋、後伸，下拉|胸背神經（C6–C8）|手下拉時，從腋後沿側背摸到寬扁的一片|由腋後下方順著側背往下，長刮到腰側|肋骨和腰側腎區減壓，不進腋窩|側背緊、手舉高時腰拱起|這是背上最大片的肌肉，從腰連到手臂，拉單槓、游泳都靠它。
+delp|三角肌後束|Posterior deltoid|1|0|肩胛棘|肱骨三角肌粗隆|肩水平外展、後伸、外旋|腋神經（C5–C6）|手往後推時肩膀後側鼓起處|由肩胛棘外側往上臂外側|骨突處減壓|肩後痠|肩膀後面這束常常沒力，前面太緊時它就更累。
+dela|三角肌前中束|Anterior and middle deltoid|1|0|鎖骨外側、肩峰|肱骨三角肌粗隆|肩前屈、外展、內旋|腋神經（C5–C6）|手往前或往旁平舉，肩頭前方與外側鼓起處|由肩峰往上臂外側中段，順著收束方向|鎖骨、肩峰不刮|抬手痠、肩頭緊|肩膀這塊每次抬手都會用到，抱小孩、搬東西會特別緊。
+pecma|胸大肌|Pectoralis major|2|0|鎖骨、胸骨、上段肋軟骨|肱骨大結節嵴|肩內收、內旋、水平內收|胸內、胸外側神經|雙手合掌互推，鎖骨下方到腋前會變硬|由胸骨旁往肩前，鎖骨下方橫向刮|先說明並取得同意，避開乳房組織和鎖骨|圓肩、胸悶緊、肩前痛|胸口太緊會把肩膀往前拉，所以背痛也要先放鬆這裡。
+pecmi|胸小肌|Pectoralis minor|2|1|第三到五肋骨|肩胛骨喙突|肩胛前傾、下壓|胸內側神經（C8–T1）|喙突（鎖骨外側下方約兩指的小骨頭）往下內方|由喙突旁往下內短刮，極輕|深面有往手臂的神經血管，手麻就停；同樣避開乳房組織|圓肩、手麻、胸前緊|這條小肌肉會把肩胛往前拉，也可能壓到往手的神經。
+serr|前鋸肌|Serratus anterior|2|0|第一到八、九肋骨外側|肩胛骨內緣前面|肩胛前突、上旋，貼住胸廓|胸長神經（C5–C7）|手往前推牆，腋下側肋會出現鋸齒狀肌肉|沿肋骨走向由前往後，輕刮|肋骨表面薄、怕癢，力道要輕|側肋緊、翼狀肩|這塊讓肩胛骨貼住身體，伏地挺身推到最後就是它。
+rabd|腹直肌|Rectus abdominis|2|0|恥骨|第五到七肋軟骨、劍突|軀幹前屈、骨盆後傾|胸神經 T7–T12|仰躺微抬頭，肚臍兩側變硬|由上往下輕刮，配合吐氣|飯後、懷孕、疝氣、腹部術後不刮；不深壓|仰臥起坐後痠、駝背|肚子這條太緊會讓上半身往前彎，站不直。
+obl|腹斜肌|Obliques|2|0|下段肋骨、髂嵴、胸腰筋膜|腹白線、髂嵴、下段肋骨|軀幹旋轉、側彎|胸神經 T7–L1|側腰，轉身時收縮|由前側肋骨下緣往下、往外，輕刮到髂嵴上方|不壓浮肋，腹部不適就停|側腰緊、轉身痛|揮拍、揮桿轉身都靠側腰這片。
+bic|肱二頭肌|Biceps brachii|3|0|肩胛骨盂上結節、喙突|橈骨粗隆|屈肘、前臂旋後|肌皮神經（C5–C6）|屈肘用力，上臂前面鼓起|由肩前往下，長刮到肘上|手肘內側和上臂內側有血管神經，避開|肩前痛、提重物痠|提東西、拉東西都是它，太緊時肩膀前面會痛。
+tri|肱三頭肌|Triceps brachii|3|0|肩胛骨盂下結節、肱骨後面|尺骨鷹嘴|伸肘|橈神經（C6–C8）|手肘用力伸直，上臂後面變硬|由肩後往下，長刮到肘上|避開鷹嘴與內側的尺神經溝|手肘後側痛、推的動作痠|推東西、伏地挺身會用到上臂後面這塊。
+brad|肱橈肌|Brachioradialis|3|0|肱骨外側髁上嵴|橈骨莖突|前臂中立位時屈肘|橈神經（C5–C6）|拇指朝上屈肘抗阻，前臂外側上緣浮起|由手肘外側往手腕拇指側|手腕端變薄，減壓|手肘外側痠、握力疲勞|握著東西彎手肘時，就是這條在撐。
+fext|前臂伸肌群|Wrist extensors|3|0|肱骨外上髁|掌骨與指骨背側|伸腕、伸指|橈神經（C6–C8）|手掌朝下把手腕往上翹，前臂背面收縮|由手肘外側往手腕，分兩三道刮|外上髁是肌腱附著點，急性痛時不直接刮|網球肘、滑鼠手|滑鼠和鍵盤會讓手腕一直翹著，這裡整天都在出力。
+fflex|前臂屈肌群|Wrist flexors|3|0|肱骨內上髁|掌骨與指骨掌側|屈腕、屈指|正中神經、尺神經|握拳屈腕，前臂掌側鼓起|由手肘內側往手腕，力道中輕|手腕和手肘內側有神經血管，避開|高爾夫球肘、手緊、握久痠|抓握的力量都從這裡來，重訓、攀岩的人特別緊。
+erec|豎脊肌|Erector spinae|4|0|薦骨、髂嵴、下段棘突|肋骨、橫突、枕骨|伸直軀幹、維持姿勢|脊神經後支|脊椎兩側的長條肌肉，趴著抬上身時隆起|棘突旁約兩指寬，由上往下長刮；刮完背覺得卡，往下延伸到臀部|不刮棘突；腿麻無力先停下評估|下背痠、久坐久站腰緊|脊椎兩旁這兩條像柱子，久坐時它們一直沒休息。
+ql|腰方肌|Quadratus lumborum|4|1|髂嵴|第十二肋、腰椎橫突|骨盆上提、腰側彎|T12–L4|側躺，在第十二肋與髂嵴之間、豎脊肌外側往內摸|由肋骨下往髂嵴，沿豎脊肌外側短刮|深面是腎臟，不重壓、不敲；不碰浮肋|側腰深處痛、翻身痛|這條連著肋骨和骨盆，習慣單邊站或翹腳會讓一邊特別緊。
+gmed|臀中肌|Gluteus medius|4|0|髂骨外側|股骨大轉子|髖外展、單腳站時穩定骨盆|臀上神經（L4–S1）|髂嵴下方外側，單腳站時站立側會變硬|由髂嵴下方往大轉子，同一方向分幾道刮|髂嵴與大轉子減壓|側臀痛、久站腰痠|走路時它負責讓骨盆不歪掉，沒力的話腰會來代償。
+gmax|臀大肌|Gluteus maximus|4|0|髂骨、薦骨、尾骨|髂脛束、股骨臀肌粗隆|髖伸直、外旋|臀下神經（L5–S2）|夾臀時變硬的整片|由薦骨旁斜向下往大腿外側，長刮|先說明並取得同意；尾骨、坐骨不刮|臀部痠、久坐麻|屁股是最大塊的力量來源，久坐會讓它睡著。
+piri|梨狀肌|Piriformis|4|1|薦骨前面|股骨大轉子|髖外旋；髖彎曲時外展|S1–S2|薦骨中段到大轉子連線的中間深處|由薦骨旁往大轉子，順著連線刮，力道中等|坐骨神經就在旁邊；腿麻或電感立刻停|臀深處痛、腿後麻|這條下面就是坐骨神經，太緊時痛可能會往腿後面跑。
+ilio|髂腰肌|Iliopsoas|4|1|腰椎、髂窩|股骨小轉子|髖屈曲|股神經、L1–L3|位置很深，多以伸展或徒手處理為主|不建議直接深刮；可輕刮大腿前上緣，再搭配弓箭步伸展|腹部與鼠蹊有大血管神經，不深壓|久坐後腰痛、站直卡卡|坐著時它一直縮短，站起來就把腰往前拉。
+tfl|闊筋膜張肌|Tensor fasciae latae|5|0|髂前上棘附近|髂脛束|髖屈曲、外展、內旋|臀上神經（L4–S1）|髂前上棘外下方，腿內轉抬起時變硬的小塊|由髖骨前外側往下，短刮到大腿外側|不刮髂前上棘|髖外側緊、跑步膝外側痛|這塊小肌肉會拉緊整條大腿外側，跑步騎車常會緊。
+itb|髂脛束|Iliotibial band|5|0|闊筋膜張肌、臀大肌|脛骨外側（Gerdy 結節）|穩定髖與膝外側|（筋膜組織）|大腿外側中線一條扁硬的帶子|由上往下輕中力道；重點放在前後的股外側肌和膕旁肌|它是筋膜不會被刮長，不用硬刮；膝外側骨突避開|膝外側痛、大腿外側緊|這條是筋膜不是肌肉，要放鬆的是拉著它的臀部和大腿外側。
+rf|股直肌|Rectus femoris|5|0|髂前下棘|髕骨、脛骨粗隆|伸膝、屈髖|股神經（L2–L4）|大腿正前方中間，直腿抬高時浮起|由髖前往膝上，單一方向長刮|髕骨與肌腱不刮|膝前痛、蹲下緊|大腿前面這條同時跨過髖和膝，蹲跳和騎車都會緊。
+vl|股外側肌|Vastus lateralis|5|0|股骨大轉子、粗線外側|髕骨外側|伸膝|股神經（L2–L4）|大腿前外側，膝伸直用力時變硬|由大腿外上往膝外上方|外側較敏感，先輕後重|膝外側緊、髕骨外拉感|大腿外側這塊最大，太緊會把膝蓋骨往外拉。
+vm|股內側肌|Vastus medialis|5|0|股骨粗線內側|髕骨內側|伸膝、穩定髕骨|股神經（L2–L4）|膝內上方水滴狀，膝伸直最後一段明顯|由大腿內側往膝內上方，短刮、偏輕|大腿內側有血管神經，減壓|膝前內側痛、上下樓不適|膝蓋內上方這顆水滴負責穩住膝蓋骨。
+sart|縫匠肌|Sartorius|5|0|髂前上棘|脛骨上端內側（鵝足）|髖屈曲、外展、外旋，屈膝|股神經（L2–L3）|盤腿動作時，從髖前外斜跨到膝內側的細帶|由髖前斜向下往膝內側，輕刮|內側深面有股動脈，不重壓|膝內側下方痛、盤腿緊|這是全身最長的肌肉，盤腿就會用到它。
+add|內收肌群|Adductors|5|0|恥骨、坐骨|股骨粗線、脛骨內上|髖內收|閉孔神經（L2–L4）|兩膝互夾，大腿內側變硬|由大腿中段往下，輕刮到膝上內側|先說明並取得同意；上三分之一與鼠蹊不刮|大腿內側緊、踢球拉傷|大腿內側負責把腿夾回來，踢球和側移會用很多。
+bf|股二頭肌|Biceps femoris|5|0|坐骨粗隆、股骨粗線|腓骨頭|屈膝、伸髖、小腿外旋|坐骨神經（L5–S2）|屈膝用力，膝後外側硬筋往上找|由坐骨下往膝後外側，長刮|膝後外側有腓總神經；膝窩不刮|腿後緊、彎腰摸不到地|腿後面外側這條太緊時，彎腰就會卡、腰也容易代償。
+semi|半腱肌與半膜肌|Semitendinosus and semimembranosus|5|0|坐骨粗隆|脛骨內側|屈膝、伸髖、小腿內旋|坐骨神經（L5–S2）|屈膝用力，膝後內側硬筋往上找|由坐骨下往膝後內側，長刮|膝窩不刮；急性拉傷不刮|腿後緊、膝後內側痛|腿後內側這兩條跟骨盆相連，緊的時候坐著也會不舒服。
+gast|腓腸肌|Gastrocnemius|6|0|股骨內、外髁|跟骨（經阿基里斯腱）|踮腳、屈膝|脛神經（S1–S2）|踮腳時小腿後面鼓起的兩塊|由膝窩下方往腳跟，內外側各一道，中間一道|靜脈曲張不刮；單側腫熱痛先就醫|小腿緊、抽筋、腳跟痛|小腿鼓起的這兩塊，久站、高跟鞋和跑步都很容易緊。
+sol|比目魚肌|Soleus|6|0|脛骨、腓骨上段後面|跟骨（經阿基里斯腱）|踮腳，站立時穩定|脛神經（S1–S2）|膝彎曲再踮腳，在腓腸肌下方兩側摸到|由小腿中段往阿基里斯腱兩側|肌腱本身放輕；同樣先排除血栓|小腿深層痠、久站腿重|小腿下半段這塊是久站主力，也幫忙把血液送回去。
+pop|膕肌|Popliteus|6|1|股骨外髁|脛骨上段後面|屈膝啟動、脛骨內旋|脛神經（L4–S1）|膝窩深處，不易直接摸到|不直接刮；放鬆上下的膕旁肌與腓腸肌，再做膝彎伸活動|膝窩有膕動靜脈與脛神經，不深壓|膝後深處卡、下坡痛|膝蓋後面太多血管神經，所以我會從上下的肌肉放鬆。
+tib|脛前肌|Tibialis anterior|6|0|脛骨外側|內側楔骨、第一蹠骨|腳背上勾、內翻|腓深神經（L4–L5）|脛骨外側旁，勾腳時變硬|由膝外下方往腳踝前，貼著骨頭外側刮|不刮脛骨；運動後小腿前劇痛且緊脹要就醫|小腿前側痠、快走痛|走路時勾起腳尖靠它，快走或跑下坡會特別痠。
+per|腓骨肌群|Peroneals (fibularis)|6|0|腓骨外側|第一、五蹠骨等|足外翻、踮腳|腓淺神經（L5–S1）|小腿外側，腳掌往外翻時變硬|由腓骨頭下方往外踝上方|腓骨頭下有腓總神經，避開；剛扭傷不刮|腳踝外側不穩、扭傷後緊|小腿外側負責穩住腳踝，常扭到的人這裡會緊又沒力。
+ach|阿基里斯腱|Achilles tendon|6|0|腓腸肌、比目魚肌|跟骨|傳遞小腿力量踮腳|（肌腱組織）|腳跟上方最明顯的粗腱|由上往下在肌腱兩側輕刮|急性痛、腫或曾聽到啪一聲不刮，先就醫|腳跟上方痛、早上第一步緊|這是小腿連到腳跟的大肌腱，要從小腿開始放鬆它。
+plan|足底筋膜|Plantar fascia|6|0|跟骨內側|腳趾根部|支撐足弓|（筋膜組織）|扳起腳趾，足底中間繃起的帶子|足底筋膜炎不重刮，改用球滾足底，再放鬆小腿；一般保養可沿足弓輕刮|腳底刮痧要特別小心，最痛點不硬刮；糖尿病足先確認感覺與皮膚|早上下床第一步腳跟痛|早上第一步最痛很常見於足底筋膜，小腿也要一起放鬆。`
+.split('\n').map(l=>{const a=l.split('|');return{id:a[0],zh:a[1],en:a[2],r:+a[3],d:+a[4],o:a[5],i:a[6],act:a[7],nv:a[8],find:a[9],gua:a[10],care:a[11],feel:a[12],say:a[13]}});
+const BACK={brad:'由手腕往手肘',fext:'由手腕往手肘',fflex:'由手腕往手肘',gast:'由腳跟上方往膝窩下方，膝窩前停下',sol:'由阿基里斯腱兩側往小腿中段',tib:'由腳踝前往膝外下方',per:'由外踝上方往腓骨頭下方，骨頭前停下',ach:'由跟骨上方往小腿'};let rev=0;
+const SRC={subocc:1,trapu:1,lev:1,trapm:1,erec:2,plan:2};
+const by=Object.fromEntries(M.map(m=>[m.id,m]));
+// 圖形：面|id|輪廓點（離中線距離,高度）|刮拭箭頭
+const S=`f|trapu|28,128 34,147 66,161 48,150|36,148 80,168
+f|scm|5,150 12,150 28,112 30,98 23,102 14,128|25,108 10,144
+f|scal|17,147 34,149 29,130 26,124|27,130 26,145
+f|serr|56,236 74,234 71,268 65,264 48,247|56,243 69,258
+f|obl|35,246 64,266 66,282 58,325 62,362 70,388 46,408 30,398 34,330 35,280|44,268 60,370
+f|rabd|3,238 27,241 31,272 29,330 25,392 10,436 3,438|16,256 14,410
+f|pecma|4,170 40,165 72,176 84,200 72,222 40,238 6,228|16,194 70,194
+f|pecmi|60,175 69,180 56,228 24,228 38,205|61,186 42,220
+f|dela|76,167 95,171 108,184 113,210 110,240 104,248 97,226 88,204 82,188|94,182 106,232
+f|bic|86,210 98,230 106,252 113,290 113,318 103,314 93,282 85,240|93,232 107,302
+f|fflex|104,330 114,328 127,356 137,386 144,426 137,427 120,382 107,350|113,340 137,412
+f|brad|115,288 124,302 136,334 145,376 139,378 127,352 116,325|122,310 139,366
+f|ilio|20,368 46,384 52,410 36,442 24,456 19,420|30,384 34,436
+f|add|5,447 24,456 42,450 30,484 23,514 17,544 9,508|21,474 17,526
+f|vl|70,460 76,490 77,522 71,562 62,594 56,586 67,530 69,500|73,476 65,578
+f|vm|36,518 42,560 46,588 38,606 28,594 27,560|35,540 39,594
+f|rf|57,430 66,450 67,510 57,574 48,580 40,540 41,490 47,455|56,448 53,562
+f|sart|56,400 63,406 51,452 32,522 27,590 32,616 25,612 18,570 24,508 41,450|56,414 24,582
+f|tfl|62,390 74,402 79,440 71,455 63,425|68,400 72,444
+f|itb|75,456 84,482 83,540 71,604 69,596 77,530|80,480 77,572
+f|gast|29,640 38,662 40,700 36,728 28,692|33,656 36,714
+f|tib|50,630 59,640 63,682 56,732 47,772 42,770 50,720 49,672|56,646 49,752
+f|per|63,638 71,660 74,690 69,735 62,768 59,744 66,690|69,664 64,750
+b|lat|46,256 62,258 77,238 73,270 65,310 59,335 42,364 24,386 5,394 5,296 22,270 34,244|68,254 34,358
+b|erec|4,300 17,292 22,332 22,382 14,404 4,406|12,304 12,394
+b|trapl|3,200 36,198 50,200 30,236 14,275 3,296|8,212 36,216
+b|trapm|3,163 30,167 60,177 84,170 70,187 36,196 3,198|10,180 68,179
+b|trapu|3,106 16,104 24,126 31,144 70,161 84,168 60,175 30,165 3,161|18,128 80,168
+b|infra|46,202 66,192 87,186 85,198 66,222 49,240|51,214 78,210
+b|tmin|62,228 86,200 91,208 68,236|68,220 84,217
+b|tmaj|50,244 66,238 86,216 84,232 64,256 51,254|56,247 79,238
+b|delp|78,169 98,173 111,196 113,236 105,246 95,214 87,188|91,180 107,232
+b|tri|88,212 104,248 114,248 120,290 120,320 109,323 98,292 87,242|98,240 113,310
+b|fext|108,332 129,326 142,366 152,422 143,428 128,396 114,362|123,338 145,416
+b|subocc|3,92 24,92 24,103 3,106|13,94 13,104
+b|lev|18,112 25,116 36,150 47,180 38,181 26,150|24,124 42,173
+b|supra|45,180 66,172 86,170 85,180 64,187 47,190|52,182 80,175
+b|rhom|7,176 43,200 43,246 7,214|13,192 39,224
+b|ql|25,330 44,334 47,366 28,380|35,338 37,370
+b|gmed|30,385 56,366 74,390 79,416 64,409 44,398|48,378 72,406
+b|gmax|4,400 28,391 56,408 79,422 81,452 62,468 30,464 5,450|16,410 72,452
+b|piri|12,406 24,410 66,426 72,438 40,436 13,426|18,415 64,433
+b|semi|9,468 38,471 42,530 40,580 34,624 26,610 19,560 9,510|26,480 32,602
+b|bf|40,471 63,473 73,500 71,550 67,600 63,624 54,590 45,530|54,482 62,606
+b|itb|76,462 84,484 83,540 71,604 70,596 76,530|80,484 77,572
+b|pop|32,624 60,616 62,630 38,648|54,623 41,640
+b|gast|27,638 46,636 47,700 38,726 27,702|37,646 39,708
+b|gast|50,636 69,640 75,672 67,718 51,702|60,646 61,704
+b|sol|29,712 38,730 48,708 65,722 67,734 56,756 40,756|37,736 45,752
+b|per|76,684 72,722 66,750 60,768 63,744 71,712|73,700 65,750
+b|ach|42,757 55,757 54,790 43,790|48,760 48,784
+b|plan|33,793 62,793 67,814 33,814|48,796 48,811`
+.split('\n').map(l=>{const[a,id,p,g]=l.split('|');return{s:a,id,p:p.split(' ').map(q=>q.split(',').map(Number)),g:g.split(' ').map(q=>q.split(',').map(Number))}});
+const BODY=['25,104 25,138 44,152 78,163 98,178 99,215 77,236 72,270 61,325 65,360 77,405 80,445 40,456 0,454 0,104',
+'76,165 100,173 113,200 116,250 124,300 135,330 148,375 155,425 166,452 168,480 158,502 146,498 138,466 135,430 117,382 103,336 90,286 80,235',
+'0,444 40,440 80,425 87,480 85,540 73,602 71,632 78,680 72,735 62,775 65,800 70,817 30,817 37,780 34,735 25,690 27,634 24,596 8,520'].map(s=>s.split(' ').map(q=>q.split(',').map(Number)));
+const Z=[['全身',[-180,8,360,820]],['頭頸',[-80,18,160,170]],['肩背',[-125,120,250,190]],['手臂',[60,150,120,360]],['腰臀',[-100,290,200,190]],['大腿',[-100,420,200,220]],['小腿',[-95,605,190,220]]];
+const zr=[1,2,2,3,4,5,6];
+const smooth=p=>{const n=p.length,k=.16;let d=`M${p[0]}`;for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+=`C${b[0]+(c[0]-a[0])*k},${b[1]+(c[1]-a[1])*k} ${c[0]-(e[0]-b[0])*k},${c[1]-(e[1]-b[1])*k} ${c}`}return d+'Z'};
+
+let st={v:'map',s:'b',l:0,z:0,id:'trapu',q:'',mode:0},Q=null,mem={};
+try{mem=JSON.parse(localStorage.getItem('muscle-mem')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('muscle-mem',JSON.stringify(mem))}catch(e){}};
+
+function draw(){
+ const quiz=st.v==='quiz',hi=quiz?(Q&&Q.show):st.id;
+ const shapes=S.filter(x=>x.s===st.s).sort((a,b)=>by[a.id].d-by[b.id].d).filter(x=>st.l||!by[x.id].d);
+ const angs={},one=x=>{
+  const m=by[x.id],off=st.l&&!m.d,[a,b]=x.g,an=Math.round(Math.atan2(b[1]-a[1],b[0]-a[0])*18/Math.PI)*10;angs[an]=1;
+  let c='m'+(m.d?' dp':'')+(off?' off':'');
+  if(x.id===hi)c+=' on';if(quiz&&Q&&Q.done){if(x.id===Q.m.id)c+=' ok';else if(x.id===Q.pick)c+=' no'}
+  const d=smooth(x.p);
+  return`<path class="${c}" data-id="${x.id}" d="${d}">${quiz?'':`<title>${m.zh}</title>`}</path><path class="fib" d="${d}" fill="url(#p${an})"/>${x.id===hi&&!quiz&&x.id!=='pop'?`<path class="arw" marker-end="url(#ah)" d="M${rev&&BACK[x.id]?b:a}L${rev&&BACK[x.id]?a:b}"/>`:''}`};
+ const half=BODY.map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+shapes.map(one).join('')+(st.s==='f'?'<ellipse cx="45" cy="607" rx="9" ry="11" fill="#f1cdbf"/>':'');
+ const pats=Object.keys(angs).map(a=>`<pattern id="p${a}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(${a})"><path d="M0 2.5H5" stroke="#4a0d18" stroke-opacity=".28" stroke-width=".8"/></pattern>`).join('');
+ const face=st.s==='f'?'<path d="M-20 62q7-5 14 0M6 62q7-5 14 0M0 66l-4 18h7M-9 97q9 5 18 0" stroke="#4a0d18" stroke-width="2" fill="none" stroke-linecap="round"/>':'';
+ const f=$('#fig');f.setAttribute('viewBox',Z[st.z][1].join(' '));
+ f.innerHTML=`<defs>${pats}<marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2a0a10"/></marker></defs><ellipse class="body" cx="0" cy="66" rx="36" ry="47"/><ellipse class="body" cx="37" cy="70" rx="5" ry="11"/><ellipse class="body" cx="-37" cy="70" rx="5" ry="11"/>${face}<g>${half}</g><g transform="scale(-1 1)">${half}</g>`;
+ $$('#side button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.s));
+ $$('#layer button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===st.l));
+ $$('#zoom button').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.z));
+ $('#stage').classList.toggle('qz',quiz);const free=!quiz||!Q||Q.k===1||Q.done;$('.bar').hidden=$('#zoom').hidden=!free;$('#fig').style.display=quiz&&Q&&Q.k===2&&!Q.done?'none':'';
+ const m=by[st.id];
+ $('#cap').innerHTML=quiz?`<div><b>${!Q?'':Q.done?(Q.ok?'答對了，':'答案是')+Q.m.zh:['黃色這條是什麼肌肉？',`點出「${Q.m.zh}」`,`哪一條負責${Q.m.act}？`][Q.k]}</b><span>${!Q?'':Q.done?(Q.k===1&&!Q.ok?`你點到的是${by[Q.pick].zh}，綠色才是正確位置`:'綠色是正確位置'):Q.k===1?'直接點圖，可切換正反面、深淺層和放大':Q.k===2?'從下面選，答完會標出位置':'從下面選名稱'}</span></div>`:`<div><b>${m.zh}</b><span>${shapes.some(x=>x.id===st.id)?st.id==='pop'?'這裡不直接刮':rev&&BACK[st.id]?'箭頭是消水腫的回刮方向':'箭頭是順刮方向':'這條在另一面或另一層'}</span></div><div class="cb">${BACK[st.id]?`<button class="rv" aria-pressed="${!!rev}">${rev?'看順刮':'看回刮'}</button>`:''}<button class="go">看詳細</button></div>`;
+}
+function info(){
+ const m=by[st.id],row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
+ $('#info').innerHTML=`<h2>${m.zh}<small lang="en">${m.en}</small></h2><div class="tags"><span>${R[m.r]}</span><span>${m.d?'深層':'淺層'}</span>${m.feel.split('、').map(f=>`<span>${f}</span>`).join('')}</div>
+ <div class="gua"><h3>怎麼刮</h3><p>${m.gua}</p><p class="dose">刮到微痠就好，不追求出痧。小範圍 3–5 分鐘，單一部位最多 10 分鐘。</p></div>${BACK[m.id]?`<div class="say"><h3>消水腫可以往回刮</h3><p style="margin-bottom:0">${BACK[m.id]}，力道放輕。只有一側腫、發熱或壓痛時不刮，先就醫。</p></div>`:''}<p class="src">${SRC[m.id]===1?'步驟依黃卉君公開的肩頸手法整理':SRC[m.id]===2?'重點出自黃卉君的運動刮痧問答，方向依「由上往下、由內往外、離心」原則':'方向依「由上往下、由內往外、離心」原則，細部位置和道數請對照下方影片和 MGA 課程'}</p><div class="warn"><h3>注意</h3><p>${m.care}</p></div>${vfor(m)}
+ <dl>${row('怎麼摸',m.find)+row('作用',m.act)+row('起點',m.o)+row('止點',m.i)+row('神經',m.nv)}</dl>
+ <div class="say"><h3>跟客人可以這樣說</h3><p>${m.say}</p><button id="cp">複製這段</button></div>`;
+}
+function list(){
+ const q=st.q.trim().toLowerCase(),hit=M.filter(m=>!q||(m.zh+m.en+m.feel+m.act+R[m.r]).toLowerCase().includes(q));
+ $('#list').innerHTML=hit.length?R.map((r,i)=>{const a=hit.filter(m=>m.r===i);return a.length?`<h3>${r}</h3><div class="chips">${a.map(m=>`<button data-go="${m.id}" aria-pressed="${m.id===st.id}">${m.zh}</button>`).join('')}</div>`:''}).join(''):'<p>找不到，換個說法試試，例如「落枕」或「小腿」。</p>';
+}
+function pick(id,move){
+ if(id!==st.id)rev=0;st.id=id;const m=by[id];
+ if(move){const o=S.filter(x=>x.id===id);if(!o.some(x=>x.s===st.s))st.s=o[0].s;if(id==='gast')st.s='b';st.l=m.d;const y=o.find(x=>x.s===st.s).p[0],b=Z[st.z][1];if(st.z&&(y[1]<b[1]||y[1]>b[1]+b[3]||y[0]<b[0]))st.z=0}
+ draw();info();list();
+}
+const SY=[['肩頸僵硬','trapu lev subocc pecmi','坐姿前傾的人，胸前也要一起處理。','手麻無力、走路不穩時先就醫。'],
+['落枕、轉頭卡住','lev scm trapu scal','急性期輕刮，不硬轉脖子。','外傷後的頸痛，或合併發燒、劇烈頭痛，先就醫。'],
+['後腦緊、頭痛','subocc trapu scm','從肩膀往上處理，頸部最後且最輕。','突發劇烈頭痛或合併視力、說話異常，立刻就醫。'],
+['膏肓、肩胛內側痛','rhom trapm lev pecma','內側是被拉長而痠，記得放鬆胸前。','合併胸悶、喘或冒冷汗，立刻就醫。'],
+['手舉高會痛','supra infra pecmi lat tmaj','先看是痛還是卡，痛點不硬刮。','夜間痛醒、完全抬不起來，建議骨科或復健科評估。'],
+['手肘外側痛（網球肘）','fext brad tri','刮肌腹，不刮最痛的骨頭邊。','腫熱或外傷後無法伸直，先就醫。'],
+['手肘內側痛（高爾夫球肘）','fflex bic','避開內側尺神經溝。','小指無名指持續麻，建議就醫。'],
+['手麻','scal pecmi fflex','只輕放鬆，每次都問麻感有沒有變化。','持續麻、沒力或肌肉變薄，先就醫。'],
+['下背痠痛','erec ql gmed gmax ilio','背面和臀部一起看，久坐的人加髖前伸展。','大小便異常、會陰麻或腿無力，立刻就醫。'],
+['臀部痛、腿後麻','piri gmax gmed bf','刮臀部時麻感變強就停。','麻痛過膝且沒力，建議先評估腰椎。'],
+['膝蓋前側痛','rf vl vm tfl','從大腿處理，不刮髕骨。','膝蓋腫、卡死、軟腳，先就醫。'],
+['跑步膝外側痛','tfl gmed vl itb','重點在臀部和大腿外側，髂脛束輕刮。','休息時也痛或腫脹，建議就醫。'],
+['腿後緊、彎腰摸不到地','bf semi gast gmax','急性拉傷不刮。','聽到啪一聲、大片瘀青，先就醫。'],
+['小腿緊、抽筋','gast sol tib','先看有沒有靜脈曲張和單側腫。','單側腫、熱、壓痛，不刮，先就醫。'],
+['小腿水腫','gast sol tib per','順刮放鬆後，可以由腳踝往膝蓋輕輕回刮。','單側腫、熱、壓痛，或水腫合併喘、胸悶，不刮，立刻就醫。'],
+['腳踝常扭到','per tib sol','剛扭傷腫脹期不刮。','無法承重走路，先照 X 光。'],
+['腳跟、足底痛','plan gast sol ach','小腿一定要一起放鬆。','腳跟腫熱或糖尿病足，先就醫。']];
+$('#sym').innerHTML=SY.map(s=>`<article><h3>${s[0]}</h3><p>${s[2]}</p><div class="chips">${s[1].split(' ').map(i=>`<button data-go="${i}">${by[i].zh}</button>`).join('')}</div><p class="rf">${s[3]}</p></article>`).join('');
+
+// 影片：id|標題|長度|類型|起始秒|部位|肌肉|提醒
+const VD=`4J_75-kUrDI|怎麼拿刮痧盤幫自己刮|0:57|刮|0|7||
+xIBQYjjvOlo|刮痧盤操作教學，含錯誤拿法|2:41|刮|0|7||
+OZQZV32adlQ|1分鐘學會開始刮痧|1:13|刮|0|7||
+fQSdactxqgg|科學刮痧八大手法|0:44|刮|0|7||
+hWmN9sPnun4|刮完痧的退痧保養|0:51|解|0|7||
+G8IJjiMsV5Q|刮痧會痛代表什麼|0:28|解|0|7||
+-CKUqeef1Ts|10個常見刮痧問答|13:48|解|0|7||
+UBqNTVbbYIs|肩頸緊繃怎麼刮：幫別人刮|10:38|刮|164|0|trapu lev subocc trapm|前段有肩頸肌群解說，6:14 起是幫自己刮
+P9_9SL7g7B8|脖子落枕怎麼刮|1:20|刮|0|0|lev trapu|
+hY0bDmk7fqE|脖子痛、烏龜頸、硬頸|0:41|刮|0|0|trapu subocc|
+X-CtfpevFiA|睡不好這樣刮|1:17|刮|0|0|subocc trapu|頭皮和肩頸
+KfM5IZjfOuQ|30秒舒緩頭痛怎麼刮|0:25|刮|0|0|subocc|
+cJRGRxDTscc|頭痛頭脹，兩步驟|0:53|刮|0|0|subocc|刮頭皮用無痛刮痧盤
+jb2YNIq-nyU|後頸富貴包，撫平肩背線條|1:00|刮|0|0|trapu trapm|
+EOS5SN3B-_w|直角肩、天鵝頸自刮|15:29|刮|680|0|trapu|
+4NgwooqONMY|排球國手：脖子前側|14:49|刮|169|0|scm scal|頸前血管多，沒學過先看不要照做
+n3_9VB2tfMs|偏頭痛與胸鎖乳突肌：痧圖分析|1:48|解|0|0|scm|
+d6Es21_-jgk|提肩胛肌伸展|2:22|伸|0|0|lev|
+VR7dIixT8JY|上斜方肌伸展|2:08|伸|0|0|trapu|
+HSF6QmlLFM0|收下巴，練頸部深層肌肉|2:42|伸|0|0|subocc scm|
+u9C8jgkRwjw|重訓肩膀卡卡怎麼刮|1:12|刮|0|1|infra supra tmin delp dela|重點在旋轉肌群
+g3cElABfNfc|受傷後內轉肩這樣刮|0:59|刮|0|1|infra tmin dela|
+4NgwooqONMY|排球國手：旋轉肌群|14:49|刮|51|1|infra supra tmin|
+V14aTUyvkds|手舉不高，刮腋下周圍|0:53|刮|0|1|lat tmaj tmin|
+rS7A8ihsQkE|黃媽示範刮膏肓|15:00|刮|438|1|rhom trapm trapl|
+tjq6vmn0Ru0|五十肩這樣刮|20:50|刮|0|1|dela supra infra|關節卡住先請物理治療師評估
+iu65-wcLOO4|一舉手就痛：夾擠症候群|2:20|解|0|1|supra|
+n9UTo2ezhQs|肩關節解剖學|2:10|解|0|1|supra infra tmin dela|
+u5IPcqKNd3s|闊背肌伸展|1:47|伸|0|1|lat|
+CpskSdJqo80|雪天使，練上背|2:13|伸|0|1|rhom trapm trapl|
+suuJcS_mgFs|胸肌痠痛，兩步驟放鬆|0:46|刮|0|2|pecma|
+O8TlVq4jNdM|胸悶刮這裡|0:39|刮|0|2|pecma pecmi|
+4NgwooqONMY|排球國手：前胸|14:49|刮|312|2|pecma pecmi|
+QDBo4DdfcRE|肚子游泳圈怎麼刮|0:53|刮|0|2|obl rabd|
+P2Uf-ZQ7fHs|吃太多、脹氣，刮腹部兩步驟|0:55|刮|0|2|rabd|由上往下，刮到微熱微紅就停
+YAula16LJ78|便秘的按摩與刮痧|8:56|刮|0|2|rabd|
+CSq71Q1KFqw|胸大肌伸展|2:06|伸|0|2|pecma pecmi|
+w6FwqIogTG0|搬重物、抱小孩手痠這樣刮|0:34|刮|0|3|bic tri brad|
+Dew7dYTTcfw|用電腦手臂緊怎麼刮|0:29|刮|0|3|fext fflex brad|
+nnPXXe7-yb8|1分鐘舒緩手肘痠痛|0:55|刮|0|3|fext brad|
+woZl8xNiNGw|自學刮法舒緩網球肘|9:32|刮|85|3|fext brad|
+w4cLX_svf7s|滑鼠手這樣刮|1:21|刮|0|3|fext fflex|
+YTa2Rba6Q60|手掌緊繃痠麻這樣刮|1:17|刮|0|3|fflex|用刮筋盤
+45LtZlMw1LU|30秒舒緩電腦手|0:24|刮|0|3|fflex fext|用刮筋盤
+BiK0MU2UMdU|媽媽手怎麼刮|0:44|刮|0|3|brad|用刮筋盤
+-ypckBUTpz4|手部肌肉長期緊繃|14:57|刮|405|3|fflex|
+a5uDYqaL7Xs|二頭肌肌腱炎|2:05|解|0|3|bic|
+YWzTkk_H5K8|電腦族手臂伸展|2:37|伸|0|3|fext fflex bic|
+H2FAgVtEl9E|1分鐘舒緩腰痠|0:41|刮|0|4|erec ql|
+HA3B3vJz3wA|久坐腰痛，刮薦髂關節|16:29|刮|0|4|erec gmax|
+4NgwooqONMY|排球國手：腰部緊繃|14:49|刮|338|4|ql erec|
+d4kjq_soWgM|骨盆前傾、臀部卡住|14:42|刮|0|4|gmax piri gmed|
+B7zle7doCW8|臀部和腰部這樣刮|10:46|刮|0|4|gmax gmed|
+8OOzPlUwKaE|臀肌伸展|2:40|伸|0|4|gmax piri|
+xn9IWv3hZmM|嬰兒式，下背伸展|2:55|伸|0|4|erec ql|
+pErMIi2IUGU|臀中肌訓練|4:01|伸|0|4|gmed|
+NpIIIFVFt7s|年長者：大腿前側和膝蓋|10:54|刮|167|5|rf vl vm|用無痛盤，請長輩躺著刮，有紅就好
+NpIIIFVFt7s|年長者：腿後側抽筋|10:54|刮|406|5|bf semi gast|用無痛盤，請長輩躺著刮，有紅就好
+2vN2qnBjEEs|後側臀腿每天一分鐘|0:53|刮|0|5|bf semi gmax|
+u-OeglBBaNY|膝蓋痛，由上往下順刮|0:51|刮|0|5|rf vm vl|
+CH_nQFTLN1s|坐著膝蓋痛，刮兩個部位|10:07|刮|0|5||
+VsfXDg1plrE|自學刮痧：下肢|13:11|刮|625|5||
+YaM6ym4t8dw|膝蓋無法蹲下，從後膝窩開始|11:49|刮|71|5|pop|老師示範會刮後膝窩；這裡血管神經多，沒學過先不要照做
+9BbWxQTFBjI|闊筋膜張肌與髂脛束放鬆|3:51|伸|0|5|tfl itb|
+-Qbnp7chh6E|股四頭肌跪姿伸展|1:31|伸|0|5|rf vl vm|
+K4_XZ2j9BC8|膕旁肌直膝抬腿伸展|3:44|伸|0|5|bf semi|
+SztHx8JrchM|腿痠腿腫，一分鐘消腫|0:52|刮|0|6|gast sol|
+052gPThqQh0|走太多腳痛，刮完變輕盈|1:15|刮|0|6|gast sol|
+VPWToTpkhlA|久坐上班族消水腫|15:56|刮|0|6|gast sol|
+8W3vnmAwk9w|足底筋膜炎怎麼刮|0:55|刮|0|6|plan|
+gGedf5eZTqs|腳踝卡卡，刮內外側韌帶|1:11|刮|0|6|per tib|
+2XWx7sRnlxA|腳踝扭傷，刮筋盤用法|0:38|刮|0|6|per|
+hEYPnvpmLpE|舒緩腳部肌肉|14:22|刮|620|6|per ach plan|
+K0iXiBKjaZI|急性扭傷，刮周圍引導腫脹|1:13|刮|0|6|per|無法承重先照 X 光，不刮最腫的地方
+AsvTV8B2zKw|腓腸肌、比目魚肌伸展與滾筒|3:05|伸|0|6|gast sol ach plan|
+kbzScqGDmgk|脛前肌伸展與滾筒|2:21|伸|0|6|tib|`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],t:a[1],len:a[2],k:a[3],at:+a[4],r:+a[5],m:a[6].split(' '),n:a[7]}});
+const KN={刮:'刮痧示範',伸:'伸展訓練',解:'觀念解說'},clk=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+const card=v=>`<a href="https://www.youtube.com/watch?v=${v.id}${v.at?`&amp;t=${v.at}s`:''}" target="_blank" rel="noopener"><span><b>${v.t}</b><small>${KN[v.k]}，${v.at?`從 ${clk(v.at)} 開始，全長 ${v.len}`:v.len}${v.n?`<br>${v.n}`:''}</small></span></a>`;
+const vfor=m=>{const a=VD.filter(v=>v.m.includes(m.id)),d=a.some(v=>v.k==='刮');return(a.length?`<h3 class="vh">MGA 影片</h3><div class="vl">${a.map(card).join('')}</div>`:'')+(d?'':`<h3 class="vh">同部位的刮痧影片</h3><p style="font-size:14px;color:var(--dim)">頻道上沒找到專講${m.zh}的刮痧示範，先看附近部位。</p><div class="vl">${VD.filter(v=>v.r===m.r&&v.k==='刮'&&!a.includes(v)&&!v.m.includes('pop')).slice(0,3).map(card).join('')}</div>`)};
+let vk='';const RN=[...R,'新手基礎'];
+function vids(){$('#vk').innerHTML=[['','全部'],...Object.entries(KN)].map(([k,t])=>`<button data-vk="${k}" aria-pressed="${k===vk}">${t}</button>`).join('');
+ $('#vids').innerHTML=[7,0,1,2,3,4,5,6].map(i=>{const a=VD.filter(v=>v.r===i&&(!vk||v.k===vk));return a.length?`<h3>${RN[i]}</h3><div class="vl">${a.map(card).join('')}</div>`:''}).join('')}
+const SV=['UBqNTVbbYIs hY0bDmk7fqE', 'P9_9SL7g7B8 d6Es21_-jgk', 'KfM5IZjfOuQ cJRGRxDTscc', 'rS7A8ihsQkE', 'V14aTUyvkds u9C8jgkRwjw', 'nnPXXe7-yb8 woZl8xNiNGw', 'Dew7dYTTcfw', 'YTa2Rba6Q60 45LtZlMw1LU', 'H2FAgVtEl9E HA3B3vJz3wA', 'd4kjq_soWgM', 'u-OeglBBaNY CH_nQFTLN1s', '9BbWxQTFBjI', '2vN2qnBjEEs K4_XZ2j9BC8', '052gPThqQh0 AsvTV8B2zKw', 'SztHx8JrchM VPWToTpkhlA', 'gGedf5eZTqs 2XWx7sRnlxA', '8W3vnmAwk9w AsvTV8B2zKw'];
+$$('#sym article').forEach((e,i)=>e.insertAdjacentHTML('beforeend',`<div class="vl" style="margin-bottom:0">${SV[i].split(' ').map(x=>card(VD.find(v=>v.id===x))).join('')}</div>`));
+vids();
+
+// 痧圖：id|名稱|面|輪廓|姿勢與循環|反射區說法|情緒說法|老師常給的建議|影片
+const SZ=`neck|後頸|b|0,100 25,102 27,138 34,150 0,154|痧深又多，她常連到睡不好、難入睡、腦袋昏沉；有摺痕或斷層，連到長期低頭。脖子很緊卻刮不出痧，可能是太緊不易充血||思緒多、停不下來|練收下巴；用無痛盤刮頭皮和脖子|G-Pl3RUP_u8,淺眠多夢的脖子痧,2:42;dJjFxD97MN0,睡不好的痧圖,3:00;20gH7a3I74U,脖子緊卻沒痧,2:57
+sh|肩膀上背|b|36,152 92,172 96,214 78,236 36,232 34,160|痧深連到過勞、勞力工作；肩胛內側單邊較深，連到慣用手常往前伸；肩胛內上緣明顯，多和落枕有關||責任感重、習慣自己扛|調整螢幕和滑鼠位置，避免單側用力|Hauw2ul2Z78,右肩胛為什麼特別黑,2:48;7_5HHkVxcCE,左右兩邊差很多,2:56;OZjDMWR6LQs,上背疲勞的痧,2:47
+th|胸椎|b|0,156 32,160 34,284 0,284|暗紅或偏深連到身體疲勞；痧偏黑又模糊，連到腦袋混亂、煩躁|上段是心肺；中下段是肝膽脾胃。她認為內臟反射只出現在正脊椎上，擴到兩側肌肉的多半是肌肉骨骼問題|胸椎兩側紫色，常解讀為壓力和情緒累積|讓自己休息、多活動；舒緩胸口|2mXPGlU25II,分辨肌肉問題和內臟反射,2:58;SvU7tX56eSw,胸椎中段偏紫,2:36;oNfiT5idy18,熬夜的點狀痧,2:57
+low|腰部|b|0,288 62,288 58,330 64,372 0,376|出現橫向斷點或勒痕，連到久坐、皮帶褲頭太緊；兩側腫脹連到久坐或姿勢；直線型的痧連到彎腰、負重|腸胃和排便|出痧少，常解讀為平常不容易放鬆|褲頭放鬆、多喝溫水、每 30 分鐘起身|GxyUJKqe1Oo,日夜顛倒加外食,2:59;Q-bzEeJSRro,腰部深紫該注意什麼,2:47;WGJsKzH_JbA,坐姿太端正的腰,2:49
+sac|薦尾椎|b|0,380 70,380 80,446 40,456 0,454|出不來或偏白，連到久坐、褲子太緊、血流較差；薦髂關節偏黑，連到舊傷，走路時骨盆活動受限|泌尿生殖、生理期||熱敷，用無痛盤加揉痧油輕刮；練習大步走|BEdEchJH1AE,薦尾椎刮不出痧,2:37;GV6XD9Cn3jU,薦髂關節的黑珠痧,2:49
+chest|前胸|f|4,168 74,174 84,202 70,232 6,232|胸大肌痧深並延伸到手臂，連到工作的用手習慣；黑珠痧連到過勞。黑點痧在胸骨上，官網說容易胸悶|心肺|又多又紛亂，連到壓力大、想太多|順著手臂往下刮；用無痛盤輕刮前胸|NuRMvkJh3pI,胸前的黑珠痧,12:06;n3_9VB2tfMs,胸大肌與胸鎖乳突肌,1:48;XZvmyALttdk,前胸刮不出痧,11:56
+ax|腋下側背|b|66,238 77,238 73,270 63,316 54,316 60,270|兩側較重、像背心痕跡，連到內衣或緊身衣太緊；手部操作多的人也常見。結晶痧她說是這裡太緊|||換寬鬆衣物；2–3 週後再刮並比對照片|L-4xtvVEn0U,像背心痕跡的痧,2:50;eOLiLCiznsA,腋下結晶痧,0:26`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],n:a[1],s:a[2],p:a[3].split(' ').map(q=>q.split(',').map(Number)),b:a[4],f:a[5],e:a[6],d:a[7],v:a[8]}});
+const vc=t=>t.split(';').map(x=>{const[i,n,l]=x.split(',');return card({id:i,t:n,len:l,k:'解',at:0,n:''})}).join('');
+const KD=[['紅痧','輕度','#e2574f','顏色淺、均勻。她說最安全，見紅就可以收。'],
+['暗紅痧','中度','#a32a35','顏色較深，她解讀為含氧量低、位置較深。'],
+['黑痧','重度','#3a1620','顏色很深、沒有固定形狀，連到肌肉過度使用，需要休息。'],
+['黑珠痧','重度','radial-gradient(circle at 30% 35%,#1d0a10 0 6px,transparent 7px),radial-gradient(circle at 65% 40%,#1d0a10 0 7px,transparent 8px),radial-gradient(circle at 45% 70%,#1d0a10 0 6px,transparent 7px),#b5424a','一顆顆立體深色。連到深層肌肉傷害、過度訓練，上斜方肌常見。'],
+['黑點痧','重度','radial-gradient(#1d0a10 0 2px,transparent 2.6px) 0 0/9px 9px,#c65a5e','黑色小點，脊椎、胸骨、肩峰常見。影片說和關節磨損有關；官網說在胸骨容易胸悶。'],
+['結晶痧','重度','conic-gradient(from 20deg,#5a1a2a,#8d3a48,#3c1019,#7a2a3a,#5a1a2a)','邊緣不規則。影片有兩種說法：淋巴阻塞，或長年訓練的舊傷。'],
+['紫色痧','依說法','#6b3a78','常連到長期壓力、情緒悶住和疲勞。官網的「青紫痧」列為重度。'],
+['鮮紅痧','特殊','#ff4b3e','官網說是典型中暑痧，個案中多解讀為身體燥熱。但報導裡她也說鮮紅代表循環好，要看整體判斷。'],
+['雪花痧','特殊','radial-gradient(#fff 0 1.6px,transparent 2.2px) 0 0/8px 8px,#c04a50','官網說多為嚴重的長年內傷，舉例是散打選手。']];
+$('#kd').innerHTML=KD.map(k=>`<article><i style="background:${k[2]}"></i><div><b>${k[0]}</b><small>${k[1]}</small><p>${k[3]}</p></div></article>`).join('');
+$('#pt').innerHTML=[['紛亂、沒有規律','思緒多、性子急、做事同時太多。身體方面看是不是代償或用力過度。','ux43_5da1a8,急性子的紛亂痧,2:37;IIaWMlNxfHw,前胸紛亂的痧,2:40'],
+['左右不對稱','螢幕沒放正中間、單側用力、慣用手、重訓兩側不平均，或脊椎側彎。','1nh3XoMJ3hg,脊椎側彎的痧,0:54'],
+['斷點、橫線、勒痕','衣褲或內衣太緊、久坐、低頭的摺痕，或工作時受空間限制。','2mXPGlU25II,搬重物留下的界線,2:58'],
+['刮不出痧','不一定代表健康。她認為可能是太累、太緊繃或循環差；運動刮痧本來就可能不出痧。','joXTm8ipuz4,刮不出痧怎麼了,0:43;wIP4JpmG2U4,前胸多、後背少,2:46'],
+['痧很久不退','她認為是代謝循環較慢，建議熱敷、按摩、補充水分。','UoFDXV_tEh4,痧很難退代表什麼,0:24'],
+['舊傷的痧','顏色較暗，單看一次很難判斷，要有前後照片對比。','Q8pcuNXLedM,腰部舊傷的痧,2:56;LvLj9PNEe4Y,陳年舊傷會進步嗎,3:00']].map(p=>`<details><summary>${p[0]}</summary><p>${p[1]}</p><div class="vl">${vc(p[2])}</div></details>`).join('');
+$('#sv').innerHTML=vc('a45EB5I9Ydw,5種常見痧種,1:00;a4R3ciOdxbM,痧不是越深越好,0:47;uVoEibN59cY,肝膽脾胃痧圖分析,0:58;uGNqqodR_i8,科學刮痧的八部思維,47:24;3oHZdSWZfaU,什麼是疲勞痧,1:00:51');
+let sz='sh';
+function sha(){const z=SZ.find(x=>x.id===sz),half=BODY.map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+SZ.filter(x=>x.s===z.s).map(x=>`<path class="z${x.id===sz?' on':''}" data-sz="${x.id}" d="${smooth(x.p)}"><title>${x.n}</title></path>`).join('');
+ const f=$('#sfig');f.setAttribute('viewBox','-150 12 300 460');f.innerHTML=`<ellipse class="body" cx="0" cy="66" rx="36" ry="47"/><g>${half}</g><g transform="scale(-1 1)">${half}</g>`;
+ $('#zk').innerHTML=SZ.map(x=>`<button data-sz="${x.id}" aria-pressed="${x.id===sz}">${x.n}</button>`).join('');
+ const row=(a,b)=>b?`<div><dt>${a}</dt><dd>${b}</dd></div>`:'';
+ $('#zi').innerHTML=`<h3>${z.n}</h3><dl>${row('姿勢與循環',z.b)+row('反射區說法',z.f)+row('情緒說法',z.e)+row('老師建議',z.d)}</dl><h3 style="font-size:18px;font-weight:700">個案講解</h3><div class="vl">${vc(z.v)}</div><p style="font-size:14px;color:var(--dim)">反射區和情緒說法出自老師個人的判讀系統，只當背景認識，不拿來判斷客人的健康。</p>`}
+sha();
+
+const MODES=['看圖選名稱','看名稱點位置','看作用選肌肉'];
+const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function ask(){
+ const last=Q&&Q.m.id,pool=M.filter(m=>m.id!==last&&!(st.mode===2&&/組織/.test(m.nv))).flatMap(m=>Array(Math.max(1,4-(mem[m.id]||0))).fill(m)),m=rnd(pool);
+ const near=mix(M.filter(x=>x.id!==m.id&&x.act!==m.act)).sort((a,b)=>Math.abs(a.r-m.r)-Math.abs(b.r-m.r)).slice(0,5);
+ Q={k:st.mode,m,show:st.mode===0?m.id:null,opt:mix([m,...mix(near).slice(0,3)]).map(x=>x.id),done:0,pick:null};
+ if(Q.k===0)face();else if(Q.k===1){st.z=0;st.l=m.d;st.s=S.find(x=>x.id===m.id).s}
+ paint();
+}
+function face(){const o=S.filter(x=>x.id===Q.m.id);st.s=(o.find(x=>x.s==='b'&&Q.m.id==='gast')||o[0]).s;st.l=Q.m.d;st.z=[1,2,2,3,4,5,6][Q.m.r]}
+function answer(id){
+ if(!Q||Q.done)return;Q.done=1;Q.pick=id;const ok=id===Q.m.id;Q.ok=ok;
+ mem[Q.m.id]=ok?Math.min(3,(mem[Q.m.id]||0)+1):0;save();
+ if(Q.k!==1||!ok)face();Q.show=null;paint();
+}
+function paint(){
+ draw();$('#mode').innerHTML=MODES.map((t,i)=>`<button data-mode="${i}" aria-pressed="${i===st.mode}">${t}</button>`).join('');
+ const m=Q.m;
+ $('#qz').innerHTML=(Q.k===1?'':`<div class="ans">${Q.opt.map(i=>`<button data-a="${i}" class="${Q.done?i===m.id?'ok':i===Q.pick?'no':'':''}">${by[i].zh}</button>`).join('')}</div>`)+(Q.done?`<div class="fb" role="status"><p>怎麼摸：${m.find}。</p></div><button class="next">下一題</button><button data-go="${m.id}" style="width:100%;margin-top:8px">看${m.zh}的刮法</button>`:'');
+ const n=M.filter(x=>(mem[x.id]||0)>=2).length;
+ $('#stat').innerHTML=`<h3>已熟悉 ${n} / ${M.length} 條</h3><div class="prog"><i style="width:${n/M.length*100}%"></i></div><p style="color:var(--dim);font-size:14px">連續答對兩次算熟悉，不熟的會比較常出現。進度只存在這支裝置。</p>`;
+}
+function view(v,keep){
+ st.v=v;['map','symptom','sha','video','quiz','care'].forEach(x=>$('#v-'+x).hidden=x!==v);
+ $('#stage').hidden=!(v==='map'||v==='quiz');$('#duo').hidden=$('#stage').hidden;
+ $$('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(v==='quiz'){if(Q)paint();else ask()}else if(v==='map')pick(st.id,!keep);
+ if(!keep)scrollTo(0,0);
+}
+const go=v=>{if(location.hash.slice(1)===v)view(v);else location.hash=v};
+$('#zoom').innerHTML=Z.map((z,i)=>`<button data-z="${i}">${z[0]}</button>`).join('');
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-id],[data-sz]');if(!t)return;const d=t.dataset;
+ if(d.v)go(d.v);else if(d.sz){sz=d.sz;sha()}else if('vk' in d){vk=d.vk;vids()}else if(d.s){st.s=d.s;draw()}else if(d.l){st.l=+d.l;draw()}else if(d.z){st.z=+d.z;draw()}
+ else if(d.id){if(st.v==='quiz'){if(Q.k===1)answer(d.id)}else pick(d.id)}
+ else if(d.go){pick(d.go,1);if(st.v!=='map')go('map');else scrollTo({top:0,behavior:'smooth'})}
+ else if(d.mode){st.mode=+d.mode;ask()}else if(d.a)answer(d.a)
+ else if(t.classList.contains('next')){ask();if(innerWidth<760)scrollTo(0,0)}
+ else if(t.classList.contains('rv')){rev=1-rev;draw();$('.rv').focus()}
+ else if(t.classList.contains('go'))$('#info').scrollIntoView({behavior:'smooth'});
+ else if(t.id==='cp')navigator.clipboard.writeText(by[st.id].say).then(()=>t.textContent='已複製',()=>t.textContent='無法複製，請長按文字選取');
+});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;list()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);view(['map','symptom','sha','video','quiz','care'].includes(h)?h:'map')});
+addEventListener('claude:export',e=>e.detail.setRows('#list',M.map(m=>({肌肉:m.zh,英文:m.en,部位:R[m.r],起點:m.o,止點:m.i,作用:m.act,神經:m.nv,怎麼摸:m.find,怎麼刮:m.gua,注意:m.care,常見不適:m.feel}))));
+const start=d=>{if(d&&d.st){Object.assign(st,d.st);$('#q').value=st.q}const h=location.hash.slice(1);view(['map','symptom','sha','video','quiz','care'].includes(h)?h:st.v,!!(d&&d.st))};
+const H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(()=>({st}));
+if(H&&H.ready)H.ready(start);else start({});
+}
+</script></body></html>
