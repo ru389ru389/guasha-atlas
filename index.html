@@ -89,9 +89,9 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 #sym article{border-top:3px solid var(--red);padding-top:12px}#sym h3{font-size:21px}#sym p{margin:6px 0 10px}#sym .rf{font-size:15px;margin:12px 0 0;color:var(--dim)}
 </style>
 <style>
-#sy{background:var(--deep);border-radius:14px;padding:12px;margin-top:16px;max-width:560px;margin-inline:auto}
-#sys button[aria-pressed=true]{color:#4a0d18}#syb{position:relative;margin-top:10px}#syb svg{display:block;width:100%;height:auto}
-#syb button{position:absolute;width:27%;min-height:42px;padding:3px 2px;transform:translateY(-50%);font-size:14px;line-height:1.2;font-weight:500;background:#6b1a27;color:#fff;border-radius:8px}
+#sy{width:100%;background:var(--deep);border-radius:14px;padding:12px;margin-top:16px;max-width:560px;margin-inline:auto}
+#sys button[aria-pressed=true]{color:#4a0d18}#syb{position:relative;margin-top:10px;container-type:inline-size}#syb svg{display:block;width:100%;height:auto}
+#syb button{position:absolute;width:27%;min-height:42px;padding:3px 2px;transform:translateY(-50%);font-size:clamp(14px,4.2cqw,17px);line-height:1.2;white-space:nowrap;font-weight:500;background:#6b1a27;color:#fff;border-radius:8px}
 #syb button.l{left:0}#syb button.r{right:0}#syb button[aria-pressed=true]{background:var(--hot);color:#2a0a10;font-weight:700}
 #syb .m{pointer-events:none;fill:#b8474f}#syb .dot{cursor:pointer}
 #syp{max-width:560px;margin:18px auto 0}#syp h3{font-size:24px;font-weight:900}#syp p{margin:6px 0 10px}#syp .rf{font-size:15px;color:var(--dim);margin:12px 0 0}
@@ -515,8 +515,8 @@ function sha(){const z=SZ.find(x=>x.id===sz),half=BODY.map(p=>`<path class="body
  $('#zi').innerHTML=`<h3>${z.n}</h3><dl>${row('姿勢與循環',z.b)+row('反射區說法',z.f)+row('情緒說法',z.e)+row('老師建議',z.d)}</dl><h3 style="font-size:18px;font-weight:700">個案講解</h3><div class="vl">${vc(z.v)}</div><p style="font-size:14px;color:var(--dim)">反射區和情緒說法出自老師個人的判讀系統，只當背景認識，不拿來判斷客人的健康。</p>`}
 sha();
 // 症狀人像：症狀編號|面|側|按鈕文字|按鈕高度|身上的點
-const SB=[[2,'b','l','後腦緊、頭痛',60,-14,84],[1,'b','l','落枕、轉頭卡',185,-22,130],[3,'b','l','膏肓痛',310,-38,214],[5,'b','l','手肘外側痛',435,-126,335],[9,'b','l','臀痛、腿後麻',560,-42,432],[0,'b','r','肩頸僵硬',110,50,160],[8,'b','r','下背痠痛',330,14,345],[12,'b','r','腿後緊',520,44,545],[13,'b','r','小腿緊、抽筋',665,50,680],[16,'b','r','腳跟、足底痛',790,48,802],
-[4,'f','l','手舉高會痛',190,-94,186],[7,'f','l','手麻',450,-150,466],[10,'f','l','膝蓋前側痛',610,-50,608],[15,'f','l','腳踝常扭到',765,-58,772],[6,'f','r','手肘內側痛',330,107,332],[11,'f','r','跑步膝外側痛',570,74,592],[14,'f','r','小腿水腫',700,54,690]];
+const SB=[[2,'b','l','後腦頭痛',60,-14,84],[1,'b','l','落枕',185,-22,130],[3,'b','l','膏肓痛',310,-38,214],[5,'b','l','手肘外側',435,-126,335],[9,'b','l','臀痛腿麻',560,-42,432],[0,'b','r','肩頸僵硬',110,50,160],[8,'b','r','下背痠痛',330,14,345],[12,'b','r','腿後緊',520,44,545],[13,'b','r','小腿抽筋',665,50,680],[16,'b','r','足底痛',790,48,802],
+[4,'f','l','手舉高痛',190,-94,186],[7,'f','l','手麻',450,-150,466],[10,'f','l','膝蓋前側',610,-50,608],[15,'f','l','腳踝扭傷',765,-58,772],[6,'f','r','手肘內側',330,107,332],[11,'f','r','膝外側痛',570,74,592],[14,'f','r','小腿水腫',700,54,690]];
 let sy=0,ss='b';
 function symp(){
  const on=SY[sy][1].split(' '),F=ss==='f',sh=S.filter(x=>x.s===ss&&(!by[x.id].d||on.includes(x.id))).sort((a,b)=>by[a.id].d-by[b.id].d||on.includes(a.id)-on.includes(b.id)).map(x=>`<path class="m${on.includes(x.id)?' on':''}" d="${smooth(x.p)}"/>`).join('');
