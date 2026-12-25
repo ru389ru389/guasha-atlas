@@ -39,7 +39,7 @@ header>*{max-width:1168px;margin-inline:auto}
 nav{display:flex;gap:4px}nav button{flex:1 1 auto;background:none;color:#f3c9c4;padding:6px 4px;font-weight:500;white-space:nowrap}
 nav button[aria-current=page]{background:#fff;color:#4a0d18;font-weight:700}
 </style>
-<header><button id="share" type="button" aria-label="分享這個網頁" title="分享這個網頁"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.500L10 14L13.500 21Z"/><path d="M21 3L10 14"/></svg></button><div id="shmsg" role="status"></div><h1>刮痧肌肉圖鑑</h1><p>個人學習整理，非 MGA 官方教材</p>
+<header><button id="share" type="button" aria-label="分享這一頁" title="分享這一頁"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.500L10 14L13.500 21Z"/><path d="M21 3L10 14"/></svg></button><div id="shmsg" role="status"></div><h1>刮痧肌肉圖鑑</h1><p>個人學習整理，非 MGA 官方教材</p>
 <nav aria-label="功能"><button data-v="map">肌肉圖</button><button data-v="symptom">症狀</button><button data-v="sha">痧圖</button><button data-v="video">影片</button><button data-v="quiz">挑戰</button><button data-v="care">原則</button></nav></header>
 
 <style>
@@ -205,7 +205,7 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 <section><h3>資料說明</h3><p style="margin-top:8px">刮法原則參考 <a href="https://str-health.com/article/780">黃卉君的運動刮痧問答</a> 和 <a href="https://mgataiwan.com/services/12">MGA 服務說明</a>；握法、角度、選盤和臉部方向參考 <a href="https://mgataiwan.com/blog/7/blog_page/204">MGA 刮痧新手教學</a>；肩頸步驟參考 <a href="https://www.ctee.com.tw/news/20231017700014-430905">《科學刮痧修復全書》書摘</a> 和落枕手法報導；影片來自 MGA 的 YouTube 和 Instagram，依標題和說明配對，沒有逐支看過內容。痧圖頁整理自頻道個案影片的說明欄、<a href="https://mgataiwan.com/mga-guasha/10">MGA 痧種介紹</a> 和 <a href="https://health.ltn.com.tw/article/breakingnews/4873764">報導</a>，就醫提醒是依一般安全常識另外加的。全身方向依運動刮痧「由上往下、由內往外、離心」的原則；其他部位的細部步驟沒有逐條對照她的教材，請以 MGA 課程為準。起止點、作用、神經和安全提醒依一般解剖與臨床常識整理。人體圖是簡化示意，不能當精確解剖圖。器具消毒可參考 <a href="https://pubmed.ncbi.nlm.nih.gov/22863649/">刮痧與拔罐安全規範論文（2012）</a>。</p></section></div></main>
 
 <dialog id="pic" aria-label="恭喜圖片"><img alt=""><p></p><button type="button" onclick="this.parentNode.close()">關閉</button></dialog>
-<footer id="ft"><div class="wrap"><b>刮痧肌肉圖鑑</b><p>個人學習整理，非 MGA 官方教材。影片和手法的權利屬於 MGA筋鑑康刮痧。</p><p>內容不能代替醫療診斷，不舒服持續或加重時請先就醫。</p><nav aria-label="MGA 連結"><a href="https://mgataiwan.com/" target="_blank" rel="noopener">MGA 官網</a><a href="https://www.youtube.com/@mgatw" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/mgataiwan/" target="_blank" rel="noopener">Instagram</a></nav><p>最後更新：<time datetime="2026-12-25">2026 年 12 月 25 日</time></p></div></footer>
+<footer id="ft"><div class="wrap"><b>刮痧肌肉圖鑑</b><p>個人學習整理，非 MGA 官方教材。影片和手法的權利屬於 MGA筋鑑康刮痧。</p><p>內容不能代替醫療診斷，不舒服持續或加重時請先就醫。</p><nav aria-label="MGA 連結"><a href="https://mgataiwan.com/" target="_blank" rel="noopener">MGA 官網</a><a href="https://www.youtube.com/@mgatw" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/mgataiwan/" target="_blank" rel="noopener">Instagram</a></nav><p>最後更新：<time datetime="2026-12-26">2026 年 12 月 26 日</time></p></div></footer>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -749,12 +749,12 @@ function view(v,keep){
 }
 const go=v=>{if(location.hash.slice(1)===v)view(v);else location.hash=v};
 $('#zoom').innerHTML=[0,1,3,4,6,7,2,8,5,9].map(i=>`<button data-z="${i}">${Z[i][0]}</button>`).join('');
-// 分享：一律分享公開網址；不支援分享選單時改成複製連結
+// 分享：分享目前的分頁，一律用公開網址；不支援分享選單時改成複製連結
 let shT;const shSay=(t,ms)=>{clearTimeout(shT);$('#shmsg').textContent=t;shT=setTimeout(()=>$('#shmsg').textContent='',ms)};
 $('#share').onclick=async()=>{
- const url='https://ru389ru389.github.io/guasha-atlas/';
- if(navigator.share)try{await navigator.share({title:'刮痧肌肉圖鑑',text:'刮哪裡、往哪刮、怎麼刮',url});return}catch(e){if(e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(url);shSay('已複製連結，可以貼給朋友',3000)}catch(e){shSay(url,15000)}
+ const [n,text]={map:['肌肉圖','刮哪裡、往哪刮、怎麼刮'],symptom:['症狀','哪裡不舒服？找值得先看的肌肉'],sha:['痧圖','痧圖判讀整理'],video:['影片','MGA 刮痧影片，依部位整理'],quiz:['挑戰','你認得幾個部位？來挑戰看看'],care:['原則','刮痧的原則和注意事項']}[st.v],url='https://ru389ru389.github.io/guasha-atlas/'+(st.v==='map'?'':'#'+st.v);
+ if(navigator.share)try{await navigator.share({title:`刮痧肌肉圖鑑｜${n}`,text,url});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);shSay(`已複製「${n}」頁的連結`,3000)}catch(e){shSay(url,15000)}
 };
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-id],[data-sz],[data-sy]');if(!t)return;const d=t.dataset;
