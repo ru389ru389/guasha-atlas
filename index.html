@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>刮痧肌肉圖鑑</title>
-<meta name="claude:search" content="給運動刮痧師用的互動式肌肉圖鑑。點人體正面或背面的肌肉，看起止點、作用、觸診方法、刮拭方向和注意事項；每個部位附 MGA筋鑑康刮痧 YouTube 教學影片連結；也能從不舒服的部位反查肌肉，並用測驗練習認位置；另有黃卉君公開痧圖判讀的整理，可依背部區域和痧種查詢。深酒紅底的人體肌肉圖，類似解剖學圖譜加單字卡。">
+<meta name="claude:search" content="給運動刮痧師用的互動式肌肉圖鑑。點人體正面或背面的肌肉，看起止點、作用、觸診方法、刮拭方向和注意事項；每個部位附 MGA筋鑑康刮痧 YouTube 教學影片連結；也能從不舒服的部位反查肌肉，並用挑戰練習認位置；另有黃卉君公開痧圖判讀的整理，可依背部區域和痧種查詢。深酒紅底的人體肌肉圖，類似解剖學圖譜加單字卡。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="互動式刮痧肌肉圖鑑。個人學習整理，非 MGA 官方教材。">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="刮痧肌肉圖鑑，人體正面和背面的肌肉圖">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="刮痧肌肉圖鑑">
-<meta property="og:description" content="點肌肉看刮拭方向、症狀反查、痧圖整理和測驗。">
+<meta property="og:description" content="點肌肉看刮拭方向、症狀反查、痧圖整理和挑戰。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b080c);--ink:light-dark(#2a0a10,#fbe9e6);--dim:light-dark(#75484e,#d0a3a3);--line:light-dark(#ecd5d3,#4d2229);--soft:light-dark(#fdeeec,#2c1016);--red:light-dark(#b3202f,#ff8a83);--deep:#4a0d18;--hot:#ffd84a}
@@ -40,7 +40,7 @@ nav{display:flex;gap:4px}nav button{flex:1 1 auto;background:none;color:#f3c9c4;
 nav button[aria-current=page]{background:#fff;color:#4a0d18;font-weight:700}
 </style>
 <header><button id="share" type="button" aria-label="分享這個網頁" title="分享這個網頁"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.500L10 14L13.500 21Z"/><path d="M21 3L10 14"/></svg></button><div id="shmsg" role="status"></div><h1>刮痧肌肉圖鑑</h1><p>個人學習整理，非 MGA 官方教材</p>
-<nav aria-label="功能"><button data-v="map">肌肉圖</button><button data-v="symptom">症狀</button><button data-v="sha">痧圖</button><button data-v="video">影片</button><button data-v="quiz">測驗</button><button data-v="care">原則</button></nav></header>
+<nav aria-label="功能"><button data-v="map">肌肉圖</button><button data-v="symptom">症狀</button><button data-v="sha">痧圖</button><button data-v="video">影片</button><button data-v="quiz">挑戰</button><button data-v="care">原則</button></nav></header>
 
 <style>
 #stage{background:var(--deep);color:#fff}
@@ -54,17 +54,20 @@ nav button[aria-current=page]{background:#fff;color:#4a0d18;font-weight:700}
 .body{fill:#7d2733}.m{fill:#d4545a;stroke:#4a0d18;stroke-width:1.2;cursor:pointer;transition:fill .15s}
 .m.dp{fill:#ee8d7c}.m.off{fill:#97353f;pointer-events:none;stroke-width:.8}.m:hover{fill:#f0757a}
 .m.on{fill:var(--hot)!important}.m.ok{fill:#5fd3a4!important}.m.no{fill:#fff!important}
-#ft{background:var(--deep);color:#fbe3df;font-size:14px;line-height:1.7;margin-top:0}#ft .wrap{padding-top:24px;padding-bottom:28px}#ft b{font-size:17px;color:#fff}#ft p{margin:4px 0 0}#ft nav{display:flex;flex-wrap:wrap;gap:0 22px;margin:6px 0 2px}#ft a{color:#ffd84a;display:inline-flex;align-items:center;min-height:44px}#qgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px}#qgr button{padding:8px 0;white-space:nowrap}
+#ft{background:var(--deep);color:#fbe3df;font-size:14px;line-height:1.7;margin-top:0}#ft .wrap{padding-top:24px;padding-bottom:28px}#ft b{font-size:17px;color:#fff}#ft p{margin:4px 0 0}#ft nav{display:flex;flex-wrap:wrap;gap:0 22px;margin:6px 0 2px}#ft a{color:#ffd84a;display:inline-flex;align-items:center;min-height:44px}
 .m.fc{stroke-width:.6}.arw.sm{stroke-width:1.3!important}.fib{pointer-events:none}.arw{stroke:#2a0a10;stroke-width:3;fill:none;pointer-events:none;stroke-linecap:round}
 #cap{display:flex;gap:12px;align-items:center;min-height:52px;justify-content:space-between}
 #cap b{font-size:20px;line-height:1.25;display:block}#cap span{color:#f3c9c4;font-size:14px}
 #cap .cb{display:flex;gap:8px;flex:none}#cap button{background:var(--hot);color:#2a0a10;font-weight:700;flex:none}
-#stage.qz>div{display:flex;flex-direction:column}#stage.qz #cap{order:-1}#stage.qz #fig{height:min(40vh,460px)}
+#stage.qz>div{display:flex;flex-direction:column}#stage.qz #cap{order:-1}#stage.qz #fig{height:min(34vh,460px)}
+#v-quiz{padding-top:16px}#v-quiz .ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#v-quiz .ans button{margin:0;width:100%;height:100%;padding:10px 12px;line-height:1.4;overflow-wrap:anywhere}#mode,#qgr{display:none}#stage.qz #mode,#stage.qz #qgr{display:grid;gap:4px;order:-2}#stage.qz #mode{grid-template-columns:repeat(3,minmax(0,1fr));order:-3;margin:4px 0 10px}#stage.qz #qgr{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:6px}
+#mode button,#qgr button{padding:6px 0;font-size:15px;white-space:nowrap;background:#6b1a28;color:#f3c9c4;font-weight:500}#mode button{font-size:clamp(14px,3.9vw,16px)}#mode button[aria-pressed=true]{background:var(--hot);color:#2a0a10;font-weight:700}#qgr button[aria-pressed=true]{background:#fff;color:#4a0d18;font-weight:700}
 #cap button.rv{background:#fff;color:#4a0d18}
-@media(min-width:760px){#duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#duo #stage{position:sticky;top:0}#duo #fig{height:calc(100vh - 210px);min-height:380px}#duo #cap button.go{display:none}}
+@media(min-width:760px){#duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#duo #stage{position:sticky;top:0}#duo #fig{height:calc(100vh - 210px);min-height:380px}#duo #cap button.go{display:none}#duo #stage.qz #fig{height:calc(100vh - 390px);min-height:300px}}
 </style>
 <div id="duo">
 <section id="stage" aria-label="人體肌肉圖"><div>
+<div id="mode" role="group" aria-label="挑戰方式"></div><div id="qgr" role="group" aria-label="挑戰範圍"></div>
 <div class="bar"><div class="seg" id="side"><button data-s="b">背面</button><button data-s="f">正面</button></div><div class="seg" id="layer"><button data-l="0">淺層</button><button data-l="1">深層</button></div></div>
 <div id="zoom"></div>
 <div id="figw"><svg id="fig" role="group" aria-label="可點選、可拖移縮放的肌肉圖"></svg><div id="zm"><button data-zm="in" aria-label="放大">＋</button><button data-zm="out" aria-label="縮小">－</button><button data-zm="re" id="zre">還原</button></div></div>
@@ -90,13 +93,15 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 <style>
 #qz{margin-top:14px}.ans{display:grid;gap:10px}.ans button{text-align:left;font-weight:500;min-height:52px}
 .ans .ok{background:#5fd3a4;color:#06281b}.ans .no{background:var(--hot);color:#2a0a10}
-.fb{margin:14px 0}.next{background:var(--red);color:light-dark(#fff,#2a0a10);font-weight:700;width:100%;min-height:52px;margin-top:12px}
+.fb{margin:12px 0;background:#5fd3a4;color:#06281b;border-radius:14px;padding:12px 16px}.fb.bad{background:var(--hot);color:#2a0a10}.fb b{font-size:20px;line-height:1.35}.fb p{margin-top:2px}.next{scroll-margin-bottom:10px;background:var(--red);color:light-dark(#fff,#2a0a10);font-weight:700;width:100%;min-height:52px;margin-top:12px}
 .prog{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--red)}
 #win{background:#4a0d18;color:#fff;border-radius:18px;padding:22px 16px 18px;text-align:center;margin:0 0 14px}#win svg{display:block;width:100%;height:240px}#win h3{font-size:24px;margin:12px 0 2px;color:#ffd84a}#win p{margin:0;font-size:15px;color:#fbe3df}#win .rs{width:100%;min-height:50px;margin-top:16px;background:#ffd84a;color:#4a0d18;font-weight:700}
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#win .pb button{min-height:50px;background:none;border:2px solid #ffd84a;color:#ffd84a;font-weight:700}#picmsg:empty{display:none}#win #picmsg{margin-top:10px}
+#pic{border:0;padding:16px;border-radius:18px;background:#4a0d18;color:#fff;width:min(420px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);text-align:center}#pic::backdrop{background:rgba(0,0,0,.7)}#pic img{display:block;margin:0 auto;max-width:100%;max-height:calc(100dvh - 230px);border-radius:12px;border:1px solid #8d303d;-webkit-touch-callout:default;user-select:auto}#pic p{font-size:16px;margin:12px 0}#pic button{width:100%;min-height:48px;background:#ffd84a;color:#4a0d18;font-weight:700}
 @media(prefers-reduced-motion:no-preference){#win.new .cf{animation:cf .7s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 60%;transform-box:view-box}@keyframes cf{from{transform:scale(.2);opacity:0}}}
 #stat{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
 </style>
-<div class="chips" id="qgr" role="group" aria-label="測驗範圍"></div><div class="chips" id="mode"></div><div id="qz"></div><div id="stat"></div></main>
+<div id="qz"></div><div id="stat"></div></main>
 </div>
 
 <main id="v-symptom" class="wrap" hidden>
@@ -199,6 +204,7 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 <li>刮過骨頭時減壓，不用邊角硬磨</li><li>腋窩、鼠蹊、膝窩、肘窩的血管神經較淺，放輕</li><li>客人說刺、麻、電就停，換位置或減壓</li><li>器具每位客人之間清潔消毒，避免血液體液傳染</li></ul></section>
 <section><h3>資料說明</h3><p style="margin-top:8px">刮法原則參考 <a href="https://str-health.com/article/780">黃卉君的運動刮痧問答</a> 和 <a href="https://mgataiwan.com/services/12">MGA 服務說明</a>；握法、角度、選盤和臉部方向參考 <a href="https://mgataiwan.com/blog/7/blog_page/204">MGA 刮痧新手教學</a>；肩頸步驟參考 <a href="https://www.ctee.com.tw/news/20231017700014-430905">《科學刮痧修復全書》書摘</a> 和落枕手法報導；影片來自 MGA 的 YouTube 和 Instagram，依標題和說明配對，沒有逐支看過內容。痧圖頁整理自頻道個案影片的說明欄、<a href="https://mgataiwan.com/mga-guasha/10">MGA 痧種介紹</a> 和 <a href="https://health.ltn.com.tw/article/breakingnews/4873764">報導</a>，就醫提醒是依一般安全常識另外加的。全身方向依運動刮痧「由上往下、由內往外、離心」的原則；其他部位的細部步驟沒有逐條對照她的教材，請以 MGA 課程為準。起止點、作用、神經和安全提醒依一般解剖與臨床常識整理。人體圖是簡化示意，不能當精確解剖圖。器具消毒可參考 <a href="https://pubmed.ncbi.nlm.nih.gov/22863649/">刮痧與拔罐安全規範論文（2012）</a>。</p></section></div></main>
 
+<dialog id="pic" aria-label="恭喜圖片"><img alt=""><p></p><button type="button" onclick="this.parentNode.close()">關閉</button></dialog>
 <footer id="ft"><div class="wrap"><b>刮痧肌肉圖鑑</b><p>個人學習整理，非 MGA 官方教材。影片和手法的權利屬於 MGA筋鑑康刮痧。</p><p>內容不能代替醫療診斷，不舒服持續或加重時請先就醫。</p><nav aria-label="MGA 連結"><a href="https://mgataiwan.com/" target="_blank" rel="noopener">MGA 官網</a><a href="https://www.youtube.com/@mgatw" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/mgataiwan/" target="_blank" rel="noopener">Instagram</a></nav><p>最後更新：<time datetime="2026-12-25">2026 年 12 月 25 日</time></p></div></footer>
 <script>
 {
@@ -279,7 +285,7 @@ heel|腳跟|Heel|9|0|阿基里斯腱下端|足底前方|踩地時吸收衝擊|�
 const BACK={kfos:'由小腿往上，輕輕刮過膝窩',efos:'由前臂往上，輕輕刮過肘窩',brad:'由手腕往手肘',fext:'由手腕往手肘',fflex:'由手腕往上，輕輕刮過肘窩',gast:'由腳跟上方往上，輕輕刮過膝窩',sol:'由阿基里斯腱兩側往小腿中段',tib:'由腳踝前往膝外下方',per:'由外踝往上到腓骨頭，經過骨頭放輕',ach:'由跟骨上方往小腿'};let rev=0;
 const WHY={spine:'MGA 的觀念：脊椎是人體的循環中樞，這裡暢通，全身循環才會好。',kfos:'MGA 的觀念：膝窩是促進腿部循環的好位置，刮過去對下肢循環很好。',efos:'MGA 的觀念：肘窩是促進手臂循環的好位置，刮過去對上肢循環很好。'};
 const SRC={subocc:1,trapu:1,lev:1,trapm:1,erec:3,plan:2,spine:3,dela:3,pecma:3,trapl:3,rhom:3,supra:3,infra:3,tfl:3,gmax:3,rf:3,bf:3,semi:3,gast:3,pop:3,tib:3,bic:3,fflex:3,kfos:3,efos:3,scalp:4,fron:4,temp:4,ocul:4,nose:4,zyg:4,mass:4,ment:5,palm:4,fing:4,dint:4,ankl:4,tmj:4,ear:4};
-// 測驗範圍跟肌肉圖的 10 個按鈕相同；胸部歸肩背，腹部歸腰臀，足底筋膜歸腳部
+// 挑戰範圍跟肌肉圖的 10 個按鈕相同；胸部歸肩背，腹部歸腰臀，足底筋膜歸腳部
 const gz=m=>m.id==='plan'?9:/^(rabd|obl|ilio)$/.test(m.id)?4:[1,2,2,3,4,5,6,7,8,9][m.r],inG=(m,g)=>!g||gz(m)===g,MA=M.filter(m=>!/^(spine|kfos|efos)$/.test(m.id));let MQ=MA,qg=0;
 const by=Object.fromEntries(M.map(m=>[m.id,m]));
 // 圖形：面|id|輪廓點（離中線距離,高度）|刮拭箭頭
@@ -456,9 +462,9 @@ function draw(){
  $$('#side button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===st.s));
  $$('#layer button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===st.l));
  $$('#zoom button').forEach(b=>b.setAttribute('aria-pressed',!fz&&+b.dataset.z===st.z));
- $('#stage').classList.toggle('qz',quiz);const free=!quiz||!Q||Q.k===1||Q.done;$('.bar').hidden=$('#zoom').hidden=!free;$('#figw').style.display=quiz&&Q&&Q.k===2&&!Q.done?'none':'';
+ $('#stage').classList.toggle('qz',quiz);const free=!quiz||!Q||Q.k===1||Q.done;$('.bar').hidden=quiz&&!(Q&&Q.k===1);$('#zoom').hidden=quiz;
  const m=by[st.id];
- $('#cap').innerHTML=quiz?`<div><b>${!Q?'':Q.done?(Q.ok?'答對了，':'答案是')+Q.m.zh:[Q.m.r>6?'黃色這裡是哪裡？':'黃色這條是什麼肌肉？',`點出「${Q.m.zh}」`,`哪一條負責${Q.m.act}？`][Q.k]}</b><span>${!Q?'':Q.done?(Q.k===1&&!Q.ok?`你點到的是${by[Q.pick].zh}，綠色才是正確位置`:'綠色是正確位置'):Q.k===1?'直接點圖，可切換正反面、深淺層和放大':Q.k===2?'從下面選，答完會標出位置':'從下面選名稱'}</span></div>`:`<div><b>${m.zh}</b><span>${shapes.some(x=>x.id===st.id)?rev&&BACK[st.id]?'箭頭是消水腫的回刮方向':'箭頭是順刮方向':'這條在另一面或另一層'}</span></div><div class="cb">${BACK[st.id]?`<button class="rv" aria-pressed="${!!rev}">${rev?'看順刮':'看回刮'}</button>`:''}<button class="go">看詳細</button></div>`;
+ $('#cap').innerHTML=quiz?`<div><b>${!Q?'':[Q.m.r>6?(Q.done?'這裡是哪裡？':'黃色這裡是哪裡？'):Q.done?'這條是什麼肌肉？':'黃色這條是什麼肌肉？',`點出「${Q.m.zh}」`,`哪一條負責${Q.m.act}？`][Q.k]}</b><span>${!Q?'':Q.done?'綠色是正確位置':Q.k===1?'直接點圖，可切換正反面、深淺層和放大':Q.k===2?'從下面選，答完會標出位置':'從下面選名稱'}</span></div>`:`<div><b>${m.zh}</b><span>${shapes.some(x=>x.id===st.id)?rev&&BACK[st.id]?'箭頭是消水腫的回刮方向':'箭頭是順刮方向':'這條在另一面或另一層'}</span></div><div class="cb">${BACK[st.id]?`<button class="rv" aria-pressed="${!!rev}">${rev?'看順刮':'看回刮'}</button>`:''}<button class="go">看詳細</button></div>`;
 }
 function info(){
  const m=by[st.id],row=(a,b)=>`<div><dt>${a}</dt><dd>${b}</dd></div>`;
@@ -673,7 +679,7 @@ function ask(){
  const last=Q&&Q.m.id,mu=MQ.filter(m=>!/組織/.test(m.nv)),pool=(st.mode===2&&mu.length>2?mu:MQ).filter(m=>m.id!==last).flatMap(m=>Array(Math.max(1,4-(mem[m.id]||0))).fill(m)),m=rnd(pool);
  const ok4=x=>x.id!==m.id&&x.act!==m.act,far=x=>Math.abs(x.r-m.r)+(MQ.includes(x)?0:20),near=mix(MA.filter(ok4)).sort((a,b)=>far(a)-far(b)).slice(0,Math.max(3,Math.min(5,MQ.filter(ok4).length)));
  Q={k:st.mode,m,show:st.mode===0?m.id:null,opt:mix([m,...mix(near).slice(0,3)]).map(x=>x.id),done:0,pick:null};
- if(Q.k===0)face();else if(Q.k===1){st.z=Q.m.id==='plan'?9:Q.m.r>6?Q.m.r:0;lz=-1;st.l=m.d;st.s=S.find(x=>x.id===m.id).s}
+ if(Q.k===0)face();else if(Q.k===1){st.z=qg||(Q.m.id==='plan'?9:Q.m.r>6?Q.m.r:0);lz=-1;st.l=m.d;st.s=S.find(x=>x.id===m.id).s}else{st.z=qg;lz=-1;st.l=0;st.s='f'}
  paint();
 }
 function face(){const o=S.filter(x=>x.id===Q.m.id);st.s=(o.find(x=>x.s==='b'&&Q.m.id==='gast')||o[0]).s;st.l=Q.m.d;st.z=gz(Q.m);lz=-1}
@@ -681,15 +687,16 @@ function answer(id){
  if(!Q||Q.done)return;Q.done=1;Q.pick=id;const ok=id===Q.m.id;Q.ok=ok;
  mem[Q.m.id]=ok?Math.min(3,(mem[Q.m.id]||0)+1):0;save();
  if(Q.k!==1||!ok)face();Q.show=null;paint();
+ $('.next').scrollIntoView({block:'nearest'});
 }
 function paint(){
- draw();$('#qgr').innerHTML=[0,7,1,2,3,8,4,5,6,9].map(i=>`<button data-qg="${i}" aria-pressed="${i===qg}">${Z[i][0]}</button>`).join('');$('#mode').innerHTML=MODES.map((t,i)=>`<button data-mode="${i}" aria-pressed="${i===st.mode}">${t}</button>`).join('');
+ draw();$('#qgr').innerHTML=[0,1,3,4,6,7,2,8,5,9].map(i=>`<button data-qg="${i}" aria-pressed="${i===qg}">${Z[i][0]}</button>`).join('');$('#mode').innerHTML=MODES.map((t,i)=>`<button data-mode="${i}" aria-pressed="${i===st.mode}">${t}</button>`).join('');
  const m=Q.m;
- $('#qz').innerHTML=(Q.k===1?'':`<div class="ans">${Q.opt.map(i=>`<button data-a="${i}" class="${Q.done?i===m.id?'ok':i===Q.pick?'no':'':''}">${by[i].zh}</button>`).join('')}</div>`)+(Q.done?`<div class="fb" role="status"><p>怎麼摸：${m.find}。</p></div><button class="next">下一題</button><button data-go="${m.id}" style="width:100%;margin-top:8px">看${m.zh}的刮法</button>`:'');
+ $('#qz').innerHTML=(Q.k===1?'':`<div class="ans">${Q.opt.map(i=>`<button data-a="${i}" class="${Q.done?i===m.id?'ok':i===Q.pick?'no':'':''}">${by[i].zh}</button>`).join('')}</div>`)+(Q.done?`<div class="fb ${Q.ok?'':'bad'}" role="status"><b>${Q.ok?'答對了！':'答案是'}${m.zh}</b>${Q.ok?'':`<p>你${Q.k===1?'點到':'選'}的是${by[Q.pick].zh}</p>`}<p>怎麼摸：${m.find}。</p></div><button class="next">下一題</button><button data-go="${m.id}" style="width:100%;margin-top:8px">看${m.zh}的刮法</button>`:'');
  const n=MQ.filter(x=>(mem[x.id]||0)>=2).length;
  const rd=(mem._r||{})['z'+qg],rt=`<p style="color:var(--dim);font-size:14px;margin-top:4px">上次重置：${rd||'還沒重置過'}</p>`,full=n===MQ.length;
  if(full){const isNew=!$('#win')||$('#win').dataset.g!=qg;
-  $('#stat').innerHTML=`<div id="win" data-g="${qg}" class="${isNew?'new':''}" role="status">${winArt(qg)}<h3>恭喜！${Z[qg][0]}都熟悉了</h3><p>${n} 個部位全部答對過兩次以上</p><p>上次重置：${rd||'還沒重置過'}</p><button class="rs" data-rs="1">重置${Z[qg][0]}進度，再練一次</button></div>`}
+  $('#stat').innerHTML=`<div id="win" data-g="${qg}" class="${isNew?'new':''}" role="status">${winArt(qg)}<h3>恭喜！${Z[qg][0]}都熟悉了</h3><p>${n} 個部位全部答對過兩次以上</p><p>上次重置：${rd||'還沒重置過'}</p><button class="rs" data-rs="1">重置${Z[qg][0]}進度，再練一次</button><div class="pb"><button data-pic="save">儲存圖片</button><button data-pic="share">分享圖片</button></div><p id="picmsg"></p></div>`;picReady(qg).catch(()=>{})}
  else $('#stat').innerHTML=`<h3>${Z[qg][0]}已熟悉 ${n} / ${MQ.length} 個</h3><div class="prog"><i style="width:${n/MQ.length*100}%"></i></div><p style="color:var(--dim);font-size:14px">連續答對兩次算熟悉，不熟的會比較常出現。進度只存在這支裝置。</p>${rt}`;
 }
 // 全部熟悉時的恭喜圖：該範圍的部位全部變成黃色
@@ -700,6 +707,34 @@ function winArt(g){
  const vb=Z[g][1].join(' '),art=!g?fig('f','-172 -6 344 834',70,4,100,232)+fig('b','-172 -6 344 834',170,4,100,232):g===7?fig('f','-62 -2 124 120',62,8,216,224):g===9?fig('f',vb,22,62,148,116)+fig('b','-95 738 190 178',172,46,148,148):fig('f',vb,20,14,146,212)+fig('b',vb,174,14,146,212);
  return`<svg viewBox="0 0 340 240" aria-hidden="true"><g class="cf">${cf}</g>${art}</svg>`
 }
+// 恭喜圖片：1080×1080 正方形，跟頁面上的恭喜圖一樣
+const pics={};
+function picReady(g){const k=g+new Date().toDateString();return pics[k]=pics[k]||makePic(g).catch(e=>{delete pics[k];throw e})}
+async function makePic(g){
+ const t=new Date(),day=`${t.getFullYear()} 年 ${t.getMonth()+1} 月 ${t.getDate()} 日`,n=MA.filter(m=>inG(m,g)).length,name=Z[g][0],W=1080,H=1080;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ff='"Noto Sans TC","PingFang TC",sans-serif';
+ try{await Promise.race([Promise.all([900,700,500].map(w=>document.fonts.load(`${w} 60px ${ff}`,`恭喜！${name}都熟悉了個部位全部刮痧肌肉圖鑑學習整理非官方教材年月日MGA0123456789`))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ x.fillStyle='#4a0d18';x.fillRect(0,0,W,H);
+ const svg=`${winArt(g).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="720" ').replaceAll('class="body"','fill="#7d2733"')}`,im=new Image();
+ await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+ x.drawImage(im,30,24,1020,720);
+ x.textAlign='center';const T=(s,y,z,w,col)=>{x.font=`${w} ${z}px ${ff}`;x.fillStyle=col;x.fillText(s,540,y)};
+ T(`恭喜！${name}都熟悉了`,846,84,900,'#ffd84a');T(`${n} 個部位全部熟悉　${day}`,910,34,500,'#fbe3df');
+ T('刮痧肌肉圖鑑　ru389ru389.github.io/guasha-atlas',984,32,700,'#fff');T('個人學習整理，非 MGA 官方教材',1030,26,500,'#f3c9c4');
+ const b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)throw Error('blob');
+ return new File([b],`刮痧肌肉圖鑑_${name}.png`,{type:'image/png'});
+}
+async function picDo(k){
+ const say=t=>{const e=$('#picmsg');if(e)e.textContent=t};let f;
+ try{f=await picReady(qg)}catch(e){say('圖片沒有做成功，請再按一次。');return}
+ const url=URL.createObjectURL(f),show=t=>{const d=$('#pic');const m=d.querySelector('img');m.src=url;m.alt=`恭喜！${Z[qg][0]}都熟悉了`;d.querySelector('p').textContent=t;d.showModal()};
+ if(k==='share'){
+  if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}
+  show('這個瀏覽器不能直接分享圖片。長按或按右鍵儲存後，再到 IG 限時動態選這張。');return}
+ const ua=navigator.userAgent;
+ if(/iPhone|iPad|iPod|Line\/|FBAN|FBAV|Instagram/i.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1){show('長按圖片，選「儲存到照片」。存不了的話，改用 Safari 或 Chrome 打開網頁。');return}
+ const a=document.createElement('a');a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove();say('圖片已下載，到相簿或「下載」資料夾找。');
+}
 function view(v,keep){
  st.v=v;['map','symptom','sha','video','quiz','care'].forEach(x=>$('#v-'+x).hidden=x!==v);
  $('#stage').hidden=!(v==='map'||v==='quiz');$('#duo').hidden=$('#stage').hidden;
@@ -708,7 +743,7 @@ function view(v,keep){
  if(!keep)scrollTo(0,0);
 }
 const go=v=>{if(location.hash.slice(1)===v)view(v);else location.hash=v};
-$('#zoom').innerHTML=[0,7,1,2,3,8,4,5,6,9].map(i=>`<button data-z="${i}">${Z[i][0]}</button>`).join('');
+$('#zoom').innerHTML=[0,1,3,4,6,7,2,8,5,9].map(i=>`<button data-z="${i}">${Z[i][0]}</button>`).join('');
 // 分享：一律分享公開網址；不支援分享選單時改成複製連結
 let shT;const shSay=(t,ms)=>{clearTimeout(shT);$('#shmsg').textContent=t;shT=setTimeout(()=>$('#shmsg').textContent='',ms)};
 $('#share').onclick=async()=>{
@@ -722,7 +757,7 @@ document.addEventListener('click',e=>{
  else if(d.ss){ss=d.ss;if(!SB.some(b=>b[0]===sy&&b[1]===ss))sy=ss==='f'?4:0;symp()}else if(d.sy){sy=+d.sy;symp()}else if(d.sz){sz=d.sz;sha()}else if('vk' in d){vk=d.vk;vids()}else if(d.s){st.s=d.s;draw()}else if(d.l){st.l=+d.l;draw()}else if(d.z){st.z=+d.z;lz=-1;if(st.z>6){st.l=0;if(st.z===7)st.s='f';if(st.v!=='quiz'&&by[st.id].r!==st.z){st.s='f';pick({7:'mass',8:'palm',9:'fdor'}[st.z]);return}}draw()}
  else if(d.id){if(st.v==='quiz'){if(Q.k===1)answer(d.id)}else pick(d.id)}
  else if(d.go){pick(d.go,1);if(st.v!=='map')go('map');else scrollTo({top:0,behavior:'smooth'})}
- else if(d.rs){const t=new Date(),k=`${t.getFullYear()} 年 ${t.getMonth()+1} 月 ${t.getDate()} 日`;MQ.forEach(m=>delete mem[m.id]);mem._r=mem._r||{};(qg?[qg]:Z.map((z,i)=>i)).forEach(i=>mem._r['z'+i]=k);save();ask();$('#stage').scrollIntoView()}else if(d.qg){qg=+d.qg;MQ=MA.filter(m=>inG(m,qg));ask()}else if(d.mode){st.mode=+d.mode;ask()}else if(d.a)answer(d.a)
+ else if(d.pic)picDo(d.pic);else if(d.rs){const t=new Date(),k=`${t.getFullYear()} 年 ${t.getMonth()+1} 月 ${t.getDate()} 日`;MQ.forEach(m=>delete mem[m.id]);mem._r=mem._r||{};(qg?[qg]:Z.map((z,i)=>i)).forEach(i=>mem._r['z'+i]=k);save();ask();$('#stage').scrollIntoView()}else if(d.qg){qg=+d.qg;MQ=MA.filter(m=>inG(m,qg));ask()}else if(d.mode){st.mode=+d.mode;ask()}else if(d.a)answer(d.a)
  else if(t.classList.contains('next')){ask();if(innerWidth<760)scrollTo(0,0)}
  else if(t.classList.contains('rv')){rev=1-rev;draw();$('.rv').focus()}
  else if(t.classList.contains('go'))$('#info').scrollIntoView({behavior:'smooth'});
