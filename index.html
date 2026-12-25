@@ -52,7 +52,7 @@ nav button[aria-current=page]{background:#fff;color:#4a0d18;font-weight:700}
 .body{fill:#7d2733}.m{fill:#d4545a;stroke:#4a0d18;stroke-width:1.2;cursor:pointer;transition:fill .15s}
 .m.dp{fill:#ee8d7c}.m.off{fill:#97353f;pointer-events:none;stroke-width:.8}.m:hover{fill:#f0757a}
 .m.on{fill:var(--hot)!important}.m.ok{fill:#5fd3a4!important}.m.no{fill:#fff!important}
-#ft{background:var(--deep);color:#fbe3df;font-size:14px;line-height:1.7;margin-top:0}#ft .wrap{padding-top:24px;padding-bottom:28px}#ft b{font-size:17px;color:#fff}#ft p{margin:4px 0 0}#ft nav{display:flex;flex-wrap:wrap;gap:0 22px;margin:6px 0 2px}#ft a{color:#ffd84a;display:inline-flex;align-items:center;min-height:44px}#qgr{margin-bottom:14px}
+#ft{background:var(--deep);color:#fbe3df;font-size:14px;line-height:1.7;margin-top:0}#ft .wrap{padding-top:24px;padding-bottom:28px}#ft b{font-size:17px;color:#fff}#ft p{margin:4px 0 0}#ft nav{display:flex;flex-wrap:wrap;gap:0 22px;margin:6px 0 2px}#ft a{color:#ffd84a;display:inline-flex;align-items:center;min-height:44px}#qgr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:16px}#qgr button{padding:8px 0;white-space:nowrap}
 .m.fc{stroke-width:.6}.arw.sm{stroke-width:1.3!important}.fib{pointer-events:none}.arw{stroke:#2a0a10;stroke-width:3;fill:none;pointer-events:none;stroke-linecap:round}
 #cap{display:flex;gap:12px;align-items:center;min-height:52px;justify-content:space-between}
 #cap b{font-size:20px;line-height:1.25;display:block}#cap span{color:#f3c9c4;font-size:14px}
@@ -90,6 +90,8 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 .ans .ok{background:#5fd3a4;color:#06281b}.ans .no{background:var(--hot);color:#2a0a10}
 .fb{margin:14px 0}.next{background:var(--red);color:light-dark(#fff,#2a0a10);font-weight:700;width:100%;min-height:52px;margin-top:12px}
 .prog{height:12px;border-radius:6px;background:var(--soft);overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--red)}
+#win{background:#4a0d18;color:#fff;border-radius:18px;padding:22px 16px 18px;text-align:center;margin:0 0 14px}#win svg{display:block;width:100%;height:240px}#win h3{font-size:24px;margin:12px 0 2px;color:#ffd84a}#win p{margin:0;font-size:15px;color:#fbe3df}#win .rs{width:100%;min-height:50px;margin-top:16px;background:#ffd84a;color:#4a0d18;font-weight:700}
+@media(prefers-reduced-motion:no-preference){#win.new .cf{animation:cf .7s cubic-bezier(.2,.8,.3,1) both;transform-origin:50% 60%;transform-box:view-box}@keyframes cf{from{transform:scale(.2);opacity:0}}}
 #stat{margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
 </style>
 <div class="chips" id="qgr" role="group" aria-label="測驗範圍"></div><div class="chips" id="mode"></div><div id="qz"></div><div id="stat"></div></main>
@@ -169,7 +171,7 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 <section><h3>臉部刮痧</h3><ul><li><b>方向和身體不同</b>：額頭往上、臉頰沿咀嚼肌由下往上；眼周由內往外；鼻子由上往下；顴骨由鼻子往耳朵</li><li>用刮筋盤或無痛盤，臉塗滿緊緻油，刮到微微泛紅就好</li><li>近期打肉毒、填充、埋線、雷射或動過手術，先問過醫師</li></ul></section>
 <section><h3>手部和腳部刮痧</h3><ul><li><b>用刮筋盤</b>：手掌、手指、腳踝、腳掌的角度小，刮筋盤比較刮得到骨縫</li><li><b>手</b>：順著骨縫一道一道刮，手指順著刮</li><li><b>腳踝</b>：沿內外踝骨邊往下、往後刮</li><li>要消水腫時，可以由指尖、腳趾往回輕刮</li></ul></section>
 <section><h3>方向</h3><ul><li><b>由上往下</b>順刮</li><li><b>由內往外</b>刮，從身體中線往兩側</li><li><b>離心方向</b>刮，四肢由近端往手腳末端</li><li><b>消水腫</b>：前臂、小腿這些離心臟較遠的地方，可以往回刮</li></ul></section>
-<section><h3>MGA 一定要刮到的地方</h3><ul><li><b>肩峰</b>：刮肩頸一定要刮過肩峰，不停在肩膀中間</li><li><b>鎖骨</b>：可以刮，放輕</li><li><b>脊椎</b>：一定要刮。MGA 的觀念是脊椎為人體循環中樞，這裡暢通，全身循環才會好</li><li><b>膝窩、肘窩</b>：都要刮過去，促進四肢循環；血管神經較淺，放輕</li><li><b>其他骨頭</b>：肩胛棘、髂前上棘、坐骨、膝蓋骨和下面的肌腱、脛骨都會刮，不硬磨</li></ul></section>
+<section><h3>MGA 一定要刮到的地方</h3><ul><li><b>脊椎</b>：MGA 的觀念是脊椎為人體循環中樞，這裡暢通，全身循環才會好</li><li><b>肩峰</b>：刮肩頸一定要刮過肩峰，不停在肩膀中間</li><li><b>膝窩、肘窩</b>：都要刮過去，促進四肢循環；血管神經較淺，放輕</li></ul></section>
 <section><h3>跟其他刮痧的差別</h3><ul>
 <li><b>運動刮痧</b>：做淺、深筋膜層，不追求出痧，痛感較輕，較不影響隔天訓練</li>
 <li><b>肌理性刮痧</b>：做到肌肉層，會出痧，用痧判讀緊繃狀態</li>
@@ -275,7 +277,8 @@ heel|腳跟|Heel|9|0|阿基里斯腱下端|足底前方|踩地時吸收衝擊|�
 const BACK={kfos:'由小腿往上，輕輕刮過膝窩',efos:'由前臂往上，輕輕刮過肘窩',brad:'由手腕往手肘',fext:'由手腕往手肘',fflex:'由手腕往上，輕輕刮過肘窩',gast:'由腳跟上方往上，輕輕刮過膝窩',sol:'由阿基里斯腱兩側往小腿中段',tib:'由腳踝前往膝外下方',per:'由外踝往上到腓骨頭，經過骨頭放輕',ach:'由跟骨上方往小腿'};let rev=0;
 const WHY={spine:'MGA 的觀念：脊椎是人體的循環中樞，這裡暢通，全身循環才會好。',kfos:'MGA 的觀念：膝窩是促進腿部循環的好位置，刮過去對下肢循環很好。',efos:'MGA 的觀念：肘窩是促進手臂循環的好位置，刮過去對上肢循環很好。'};
 const SRC={subocc:1,trapu:1,lev:1,trapm:1,erec:3,plan:2,spine:3,dela:3,pecma:3,trapl:3,rhom:3,supra:3,infra:3,tfl:3,gmax:3,rf:3,bf:3,semi:3,gast:3,pop:3,tib:3,bic:3,fflex:3,kfos:3,efos:3,scalp:4,fron:4,temp:4,ocul:4,nose:4,zyg:4,mass:4,ment:5,palm:4,fing:4,dint:4,ankl:4,tmj:4,ear:4};
-const GQ=['全部','身體','臉部','手腳'],inG=(m,g)=>!g||(g===1?m.r<7&&m.id!=='plan':g===2?m.r===7:m.r>7||m.id==='plan'),MA=M.filter(m=>!/^(spine|kfos|efos)$/.test(m.id));let MQ=MA,qg=0;
+// 測驗範圍跟肌肉圖的 10 個按鈕相同；胸部歸肩背，腹部歸腰臀，足底筋膜歸腳部
+const gz=m=>m.id==='plan'?9:/^(rabd|obl|ilio)$/.test(m.id)?4:[1,2,2,3,4,5,6,7,8,9][m.r],inG=(m,g)=>!g||gz(m)===g,MA=M.filter(m=>!/^(spine|kfos|efos)$/.test(m.id));let MQ=MA,qg=0;
 const by=Object.fromEntries(M.map(m=>[m.id,m]));
 // 圖形：面|id|輪廓點（離中線距離,高度）|刮拭箭頭
 const S=`f|trapu|28,128 34,147 66,161 48,150|36,148 80,168
@@ -665,24 +668,35 @@ symp();
 const MODES=['看圖選名稱','看名稱點位置','看作用選肌肉'];
 const rnd=a=>a[Math.floor(Math.random()*a.length)],mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 function ask(){
- const last=Q&&Q.m.id,pool=MQ.filter(m=>m.id!==last&&!(st.mode===2&&/組織/.test(m.nv))).flatMap(m=>Array(Math.max(1,4-(mem[m.id]||0))).fill(m)),m=rnd(pool);
- const near=mix(MQ.filter(x=>x.id!==m.id&&x.act!==m.act)).sort((a,b)=>Math.abs(a.r-m.r)-Math.abs(b.r-m.r)).slice(0,5);
+ const last=Q&&Q.m.id,mu=MQ.filter(m=>!/組織/.test(m.nv)),pool=(st.mode===2&&mu.length>2?mu:MQ).filter(m=>m.id!==last).flatMap(m=>Array(Math.max(1,4-(mem[m.id]||0))).fill(m)),m=rnd(pool);
+ const ok4=x=>x.id!==m.id&&x.act!==m.act,far=x=>Math.abs(x.r-m.r)+(MQ.includes(x)?0:20),near=mix(MA.filter(ok4)).sort((a,b)=>far(a)-far(b)).slice(0,Math.max(3,Math.min(5,MQ.filter(ok4).length)));
  Q={k:st.mode,m,show:st.mode===0?m.id:null,opt:mix([m,...mix(near).slice(0,3)]).map(x=>x.id),done:0,pick:null};
  if(Q.k===0)face();else if(Q.k===1){st.z=Q.m.id==='plan'?9:Q.m.r>6?Q.m.r:0;lz=-1;st.l=m.d;st.s=S.find(x=>x.id===m.id).s}
  paint();
 }
-function face(){const o=S.filter(x=>x.id===Q.m.id);st.s=(o.find(x=>x.s==='b'&&Q.m.id==='gast')||o[0]).s;st.l=Q.m.d;st.z=Q.m.id==='plan'?9:[1,2,2,3,4,5,6,7,8,9][Q.m.r];lz=-1}
+function face(){const o=S.filter(x=>x.id===Q.m.id);st.s=(o.find(x=>x.s==='b'&&Q.m.id==='gast')||o[0]).s;st.l=Q.m.d;st.z=gz(Q.m);lz=-1}
 function answer(id){
  if(!Q||Q.done)return;Q.done=1;Q.pick=id;const ok=id===Q.m.id;Q.ok=ok;
  mem[Q.m.id]=ok?Math.min(3,(mem[Q.m.id]||0)+1):0;save();
  if(Q.k!==1||!ok)face();Q.show=null;paint();
 }
 function paint(){
- draw();$('#qgr').innerHTML=GQ.map((t,i)=>`<button data-qg="${i}" aria-pressed="${i===qg}">${t}</button>`).join('');$('#mode').innerHTML=MODES.map((t,i)=>`<button data-mode="${i}" aria-pressed="${i===st.mode}">${t}</button>`).join('');
+ draw();$('#qgr').innerHTML=[0,7,1,2,3,8,4,5,6,9].map(i=>`<button data-qg="${i}" aria-pressed="${i===qg}">${Z[i][0]}</button>`).join('');$('#mode').innerHTML=MODES.map((t,i)=>`<button data-mode="${i}" aria-pressed="${i===st.mode}">${t}</button>`).join('');
  const m=Q.m;
  $('#qz').innerHTML=(Q.k===1?'':`<div class="ans">${Q.opt.map(i=>`<button data-a="${i}" class="${Q.done?i===m.id?'ok':i===Q.pick?'no':'':''}">${by[i].zh}</button>`).join('')}</div>`)+(Q.done?`<div class="fb" role="status"><p>怎麼摸：${m.find}。</p></div><button class="next">下一題</button><button data-go="${m.id}" style="width:100%;margin-top:8px">看${m.zh}的刮法</button>`:'');
  const n=MQ.filter(x=>(mem[x.id]||0)>=2).length;
- $('#stat').innerHTML=`<h3>${qg?GQ[qg]:''}已熟悉 ${n} / ${MQ.length} 個</h3><div class="prog"><i style="width:${n/MQ.length*100}%"></i></div><p style="color:var(--dim);font-size:14px">連續答對兩次算熟悉，不熟的會比較常出現。進度只存在這支裝置。</p>`;
+ const rd=(mem._r||{})['z'+qg],rt=`<p style="color:var(--dim);font-size:14px;margin-top:4px">上次重置：${rd||'還沒重置過'}</p>`,full=n===MQ.length;
+ if(full){const isNew=!$('#win')||$('#win').dataset.g!=qg;
+  $('#stat').innerHTML=`<div id="win" data-g="${qg}" class="${isNew?'new':''}" role="status">${winArt(qg)}<h3>恭喜！${Z[qg][0]}都熟悉了</h3><p>${n} 個部位全部答對過兩次以上</p><p>上次重置：${rd||'還沒重置過'}</p><button class="rs" data-rs="1">重置${Z[qg][0]}進度，再練一次</button></div>`}
+ else $('#stat').innerHTML=`<h3>${Z[qg][0]}已熟悉 ${n} / ${MQ.length} 個</h3><div class="prog"><i style="width:${n/MQ.length*100}%"></i></div><p style="color:var(--dim);font-size:14px">連續答對兩次算熟悉，不熟的會比較常出現。進度只存在這支裝置。</p>${rt}`;
+}
+// 全部熟悉時的恭喜圖：該範圍的部位全部變成黃色
+function winArt(g){
+ const fig=(sd,vb,x,y,w,h)=>{const F=sd==='f',ft=!F&&g===9,hf=(F?[BODY[0],BODY[1],LEGF]:BODY).map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+(F?FOOT:'')+handSvg(F)+(F?SKF+KNEE:OCC)+(ft?SOLE(smooth):'')+S.filter(q=>(q.s===sd&&!(ft&&q.id==='plan')||ft&&q.s==='p')&&!by[q.id].d).map(q=>`<path d="${smooth(q.p)}" fill="${inG(by[q.id],g)?'#ffd84a':'#d4545a'}" stroke="#4a0d18" stroke-width="${by[q.id].r>6?.6:1.2}"/>`).join('')+(F?PALM+FTOP:'');
+  return`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}">${HEAD}<g>${hf}</g><g transform="scale(-1 1)">${hf}</g>${F?EYL:SAG}</svg>`};
+ const cf=Array.from({length:26},(_,i)=>{const t=i*2.399,q=.62+.38*((i*7)%10)/10,x=170+165*q*Math.cos(t),y=120+112*q*Math.sin(t),c=['#ffd84a','#ff8a83','#fff','#f0b0a6'][i%4];return i%3?`<rect x="${x-3}" y="${y-5}" width="6" height="10" rx="1.5" fill="${c}" transform="rotate(${i*47} ${x} ${y})"/>`:`<circle cx="${x}" cy="${y}" r="4" fill="${c}"/>`}).join('');
+ const vb=Z[g][1].join(' '),art=!g?fig('f','-172 -6 344 834',70,4,100,232)+fig('b','-172 -6 344 834',170,4,100,232):g===7?fig('f','-62 -2 124 120',62,8,216,224):g===9?fig('f',vb,22,62,148,116)+fig('b','-95 738 190 178',172,46,148,148):fig('f',vb,20,14,146,212)+fig('b',vb,174,14,146,212);
+ return`<svg viewBox="0 0 340 240" aria-hidden="true"><g class="cf">${cf}</g>${art}</svg>`
 }
 function view(v,keep){
  st.v=v;['map','symptom','sha','video','quiz','care'].forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -699,7 +713,7 @@ document.addEventListener('click',e=>{
  else if(d.ss){ss=d.ss;if(!SB.some(b=>b[0]===sy&&b[1]===ss))sy=ss==='f'?4:0;symp()}else if(d.sy){sy=+d.sy;symp()}else if(d.sz){sz=d.sz;sha()}else if('vk' in d){vk=d.vk;vids()}else if(d.s){st.s=d.s;draw()}else if(d.l){st.l=+d.l;draw()}else if(d.z){st.z=+d.z;lz=-1;if(st.z>6){st.l=0;if(st.z===7)st.s='f';if(st.v!=='quiz'&&by[st.id].r!==st.z){st.s='f';pick({7:'mass',8:'palm',9:'fdor'}[st.z]);return}}draw()}
  else if(d.id){if(st.v==='quiz'){if(Q.k===1)answer(d.id)}else pick(d.id)}
  else if(d.go){pick(d.go,1);if(st.v!=='map')go('map');else scrollTo({top:0,behavior:'smooth'})}
- else if(d.qg){qg=+d.qg;MQ=MA.filter(m=>inG(m,qg));ask()}else if(d.mode){st.mode=+d.mode;ask()}else if(d.a)answer(d.a)
+ else if(d.rs){const t=new Date(),k=`${t.getFullYear()} 年 ${t.getMonth()+1} 月 ${t.getDate()} 日`;MQ.forEach(m=>delete mem[m.id]);mem._r=mem._r||{};(qg?[qg]:Z.map((z,i)=>i)).forEach(i=>mem._r['z'+i]=k);save();ask();$('#stage').scrollIntoView()}else if(d.qg){qg=+d.qg;MQ=MA.filter(m=>inG(m,qg));ask()}else if(d.mode){st.mode=+d.mode;ask()}else if(d.a)answer(d.a)
  else if(t.classList.contains('next')){ask();if(innerWidth<760)scrollTo(0,0)}
  else if(t.classList.contains('rv')){rev=1-rev;draw();$('.rv').focus()}
  else if(t.classList.contains('go'))$('#info').scrollIntoView({behavior:'smooth'});
