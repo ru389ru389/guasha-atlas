@@ -31,13 +31,15 @@ button,input{font:inherit;color:inherit}button{min-height:44px;border:0;border-r
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--deep);color:#fff;padding:14px 16px 10px}
+#share{position:absolute;top:12px;right:max(14px,calc(50% - 584px));width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.13);color:#fff;display:grid;place-items:center}#share:active{background:rgba(255,255,255,.28)}
+#shmsg{position:absolute;top:64px;right:max(14px,calc(50% - 584px));z-index:9;background:#ffd84a;color:#4a0d18;font-size:15px;font-weight:700;line-height:1.5;border-radius:10px;padding:8px 14px;max-width:calc(100% - 28px);overflow-wrap:anywhere;user-select:text}#shmsg:empty{display:none}
+header{position:relative;background:var(--deep);color:#fff;padding:14px 16px 10px}
 header h1{font-size:24px;font-weight:900;line-height:1.2}header p{font-size:14px;line-height:1.4;color:#f3c9c4;margin:2px auto 8px}
 header>*{max-width:1168px;margin-inline:auto}
 nav{display:flex;gap:4px}nav button{flex:1 1 auto;background:none;color:#f3c9c4;padding:6px 4px;font-weight:500;white-space:nowrap}
 nav button[aria-current=page]{background:#fff;color:#4a0d18;font-weight:700}
 </style>
-<header><h1>刮痧肌肉圖鑑</h1><p>個人學習整理，非 MGA 官方教材</p>
+<header><button id="share" type="button" aria-label="分享這個網頁" title="分享這個網頁"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L3 10.500L10 14L13.500 21Z"/><path d="M21 3L10 14"/></svg></button><div id="shmsg" role="status"></div><h1>刮痧肌肉圖鑑</h1><p>個人學習整理，非 MGA 官方教材</p>
 <nav aria-label="功能"><button data-v="map">肌肉圖</button><button data-v="symptom">症狀</button><button data-v="sha">痧圖</button><button data-v="video">影片</button><button data-v="quiz">測驗</button><button data-v="care">原則</button></nav></header>
 
 <style>
@@ -707,6 +709,13 @@ function view(v,keep){
 }
 const go=v=>{if(location.hash.slice(1)===v)view(v);else location.hash=v};
 $('#zoom').innerHTML=[0,7,1,2,3,8,4,5,6,9].map(i=>`<button data-z="${i}">${Z[i][0]}</button>`).join('');
+// 分享：一律分享公開網址；不支援分享選單時改成複製連結
+let shT;const shSay=(t,ms)=>{clearTimeout(shT);$('#shmsg').textContent=t;shT=setTimeout(()=>$('#shmsg').textContent='',ms)};
+$('#share').onclick=async()=>{
+ const url='https://ru389ru389.github.io/guasha-atlas/';
+ if(navigator.share)try{await navigator.share({title:'刮痧肌肉圖鑑',text:'刮哪裡、往哪刮、怎麼刮',url});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);shSay('已複製連結，可以貼給朋友',3000)}catch(e){shSay(url,15000)}
+};
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-id],[data-sz],[data-sy]');if(!t)return;const d=t.dataset;
  if(d.v)go(d.v);else if(d.zm){if(d.zm==='re'){st.z=0;lz=-1;draw()}else{const b=$('#fig').getBoundingClientRect();zoomBy(d.zm==='in'?1.5:1/1.5,b.left+b.width/2,b.top+b.height/2)}}
