@@ -721,7 +721,7 @@ async function makePic(g){
  x.drawImage(im,30,24,1020,720);
  x.textAlign='center';const T=(s,y,z,w,col)=>{x.font=`${w} ${z}px ${ff}`;x.fillStyle=col;x.fillText(s,540,y)};
  T(`恭喜！${name}都熟悉了`,846,84,900,'#ffd84a');T(`${n} 個部位全部熟悉　${day}`,910,34,500,'#fbe3df');
- T('刮痧肌肉圖鑑　ru389ru389.github.io/guasha-atlas',984,32,700,'#fff');T('個人學習整理，非 MGA 官方教材',1030,26,500,'#f3c9c4');
+ T('刮痧肌肉圖鑑',972,32,700,'#f3c9c4');T('個人學習整理，非 MGA 官方教材',1010,24,500,'#b98a8c');T('ru389ru389.github.io/guasha-atlas',1044,22,400,'#94616a');
  const b=await new Promise(r=>c.toBlob(r,'image/png'));if(!b)throw Error('blob');
  return new File([b],`刮痧肌肉圖鑑_${name}.png`,{type:'image/png'});
 }
