@@ -112,10 +112,10 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 </style>
 <style>
 #sy{width:100%;background:var(--deep);border-radius:14px;padding:12px;margin-top:16px;max-width:560px;margin-inline:auto}
-#sys button[aria-pressed=true]{color:#4a0d18}#syb{position:relative;margin-top:10px;container-type:inline-size}#syb svg{display:block;width:100%;height:auto}
-#syb button{position:absolute;width:27%;min-height:42px;padding:3px 2px;transform:translateY(-50%);font-size:clamp(14px,4.2cqw,17px);line-height:1.2;white-space:nowrap;font-weight:500;background:#6b1a27;color:#fff;border-radius:8px}
-#syb button.l{left:0}#syb button.r{right:0}#syb button[aria-pressed=true]{background:var(--hot);color:#2a0a10;font-weight:700}
-#syb .m{pointer-events:none;fill:#b8474f}#syb .dot{cursor:pointer}
+#sys button[aria-pressed=true]{color:#4a0d18}:is(#syb,#szm){position:relative;margin-top:10px;container-type:inline-size}:is(#syb,#szm) svg{display:block;width:100%;height:auto}
+:is(#syb,#szm) button{position:absolute;width:27%;min-height:42px;padding:3px 2px;transform:translateY(-50%);font-size:clamp(14px,4.2cqw,17px);line-height:1.2;white-space:nowrap;font-weight:500;background:#6b1a27;color:#fff;border-radius:8px}
+:is(#syb,#szm) button.l{left:0}:is(#syb,#szm) button.r{right:0}:is(#syb,#szm) button[aria-pressed=true]{background:var(--hot);color:#2a0a10;font-weight:700}
+:is(#syb,#szm) .m{pointer-events:none;fill:#b8474f}:is(#syb,#szm) .dot{cursor:pointer}
 #syp{max-width:560px;margin:18px auto 0}#syp h3{font-size:24px;font-weight:900}#syp p{margin:6px 0 10px}#syp .rf{font-size:15px;color:var(--dim);margin:12px 0 0}
 @media(min-width:900px){#syw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}#syp{margin-top:16px;margin-inline:0}}
 </style>
@@ -127,10 +127,8 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 <style>
 .note{background:var(--hot);color:#2a0a10;border-radius:14px;padding:14px 16px;margin:14px 0 20px}
 #sg{display:grid;gap:18px}@media(min-width:760px){#sg{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
-#sfig{display:block;width:100%;height:min(46vh,460px);background:var(--deep);border-radius:14px}
 .z{fill:#d4545a;stroke:#4a0d18;stroke-width:1.5;cursor:pointer}.z.on{fill:var(--hot)}
-#zk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}#zk button{padding:6px 2px;font-size:15px}
-#zk button[aria-pressed=true]{background:var(--red);color:light-dark(#fff,#2a0a10);font-weight:700}
+#szb{background:var(--deep);border-radius:14px;padding:12px}#zs button[aria-pressed=true]{color:#4a0d18}
 #zi h3{font-size:24px;font-weight:900}#zi dl{margin:10px 0 14px}
 #v-sha .sec{font-size:26px;margin:40px 0 6px}
 .kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 32px}
@@ -142,7 +140,7 @@ dl{margin:0 0 18px}dl div{display:grid;grid-template-columns:5em minmax(0,1fr);g
 <h2>痧圖怎麼看</h2>
 <p style="margin-top:8px">整理自黃卉君老師公開的痧圖分析影片說明、MGA 官網和報導。</p>
 <div class="note"><b>這是老師的經驗判讀，不是醫學診斷。</b>目前沒有找到能驗證痧色或部位可判斷疾病的獨立研究。不要用痧圖告訴個案有什麼病；持續不舒服就請個案就醫。</div>
-<div id="sg"><div><svg id="sfig" role="group" aria-label="可點選的痧圖區域"></svg><div id="zk"></div></div><div id="zi" aria-live="polite"></div></div>
+<div id="sg"><div><div id="szb"><div class="seg" id="zs" role="group" aria-label="正面或背面"></div><div id="szm"></div></div></div><div id="zi" aria-live="polite"></div></div>
 <h2 class="sec">痧種</h2><p>輕、中、重度依 MGA 官網分類。色塊只是示意，不是實際照片。</p><div class="kinds" id="kd" style="margin-top:12px"></div>
 <p style="margin-top:12px;font-size:15px;color:var(--dim)">官網另列青紫痧、焦黑痧、痧經、痧塊、黑點痧結晶（重度），以及血痧、過敏痧（特殊），但沒有公開說明意義。</p>
 <h2 class="sec">出痧型態</h2><div id="pt"></div>
@@ -637,7 +635,10 @@ th|胸椎|b|0,156 32,160 34,284 0,284|暗紅或偏深連到身體疲勞；痧偏
 low|腰部|b|0,288 62,288 58,330 64,372 0,376|出現橫向斷點或勒痕，連到久坐、皮帶褲頭太緊；兩側腫脹連到久坐或姿勢；直線型的痧連到彎腰、負重|腸胃和排便|出痧少，常解讀為平常不容易放鬆|褲頭放鬆、多喝溫水、每 30 分鐘起身|GxyUJKqe1Oo,日夜顛倒加外食,2:59;Q-bzEeJSRro,腰部深紫該注意什麼,2:47;WGJsKzH_JbA,坐姿太端正的腰,2:49
 sac|薦尾椎|b|0,380 70,380 80,446 40,456 0,454|出不來或偏白，連到久坐、褲子太緊、血流較差；薦髂關節偏黑，連到舊傷，走路時骨盆活動受限|泌尿生殖、生理期||熱敷，用無痛盤加揉痧油輕刮；練習大步走|BEdEchJH1AE,薦尾椎刮不出痧,2:37;GV6XD9Cn3jU,薦髂關節的黑珠痧,2:49
 chest|前胸|f|4,168 74,174 84,202 70,232 6,232|胸大肌痧深並延伸到手臂，連到工作的用手習慣；黑珠痧連到過勞。黑點痧在胸骨上，官網說容易胸悶|心肺|又多又紛亂，連到壓力大、想太多|順著手臂往下刮；用無痛盤輕刮前胸|NuRMvkJh3pI,胸前的黑珠痧,12:06;n3_9VB2tfMs,胸大肌與胸鎖乳突肌,1:48;XZvmyALttdk,前胸刮不出痧,11:56
-ax|腋下側背|b|66,238 77,238 73,270 63,316 54,316 60,270|兩側較重、像背心痕跡，連到內衣或緊身衣太緊；手部操作多的人也常見。結晶痧她說是這裡太緊|||換寬鬆衣物；2–3 週後再刮並比對照片|L-4xtvVEn0U,像背心痕跡的痧,2:50;eOLiLCiznsA,腋下結晶痧,0:26`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],n:a[1],s:a[2],p:a[3].split(' ').map(q=>q.split(',').map(Number)),b:a[4],f:a[5],e:a[6],d:a[7],v:a[8]}});
+ax|腋下側背|b|66,238 77,238 73,270 63,316 54,316 60,270|兩側較重、像背心痕跡，連到內衣或緊身衣太緊；手部操作多的人也常見。結晶痧她說是這裡太緊|||換寬鬆衣物；2–3 週後再刮並比對照片|L-4xtvVEn0U,像背心痕跡的痧,2:50;eOLiLCiznsA,腋下結晶痧,0:26
+arm|手臂|b|88,214 101,238 116,262 121,300 127,324 142,366 152,422 143,428 128,396 112,350 100,302 88,250|手臂偏腫、上半身痧多，她推想腋下的痧也多，常見於工作一直用手的人；手長時間出力又待在低溫環境，她認為手臂血液回流會變差。家事用手過度的個案，手臂出現過結晶痧和血痧|她把手臂看成心肺的延伸，連到容易累、睡不深|放鬆手臂連到情緒和體力|多刮三頭肌、二頭肌和腋下，力道放輕|K_5MNZd9vbY,睡醒還是累，要刮手臂,2:48;Vq4epXzPAs0,手臂和闊背偏腫,1:50;GFRKu_PQ-wk,媽媽手，手臂的結晶痧和血痧,18:45;kCcSZ84P3uI,格鬥選手的手肘和痧圖,14:42
+groin|腹股溝|f|5,434 26,426 47,410 63,395 70,405 55,425 33,441 8,454|久坐的人，她會加強刮這裡，幫助下肢循環。手腳冰冷的個案，她先看到腰部有勒痕，認為關鍵在腋下和腹股溝要疏通|痧色較深時，她會提醒留意泌尿和生殖系統||穿寬鬆的衣褲、泡熱水澡；多刮脊椎，也放鬆腋下、腹股溝和手腳|VmSvNdfdQLs,手腳冰冷要刮哪裡,2:41;3B02moWQ3og,腰部勒痕和腹股溝,2:59;GV6XD9Cn3jU,薦髂關節和腹股溝痧色深,2:49
+leg|腿部|b|14,480 40,473 72,476 75,520 70,590 70,640 75,674 65,722 54,745 41,745 28,704 26,640 25,590 18,530|還沒找到她公開說明大腿、膝窩、小腿和腳的痧色代表什麼，所以這裡不寫判讀。影片裡有打橄欖球常被撞的個案，蹲不下去的地方刮出一片黑痧|||久坐的人，她建議多刮臀部和大腿，過一段時間再比對變化|zzEQwtxde9E,蹲不下去，刮出黑痧,11:02;4NgwooqONMY,排球國手，8:39 起刮腿部,14:49;1L14jIwxqKg,刮痧九個月的變化,2:04`.split('\n').map(l=>{const a=l.split('|');return{id:a[0],n:a[1],s:a[2],p:a[3].split(' ').map(q=>q.split(',').map(Number)),b:a[4],f:a[5],e:a[6],d:a[7],v:a[8]}});
 const vc=t=>t.split(';').map(x=>{const[i,n,l]=x.split(',');return card({id:i,t:n,len:l,k:'解',at:0,n:''})}).join('');
 const KD=[['紅痧','輕度','#e2574f','顏色淺、均勻。她說最安全，見紅就可以收。'],
 ['暗紅痧','中度','#a32a35','顏色較深，她解讀為含氧量低、位置較深。'],
@@ -657,10 +658,14 @@ $('#pt').innerHTML=[['紛亂、沒有規律','思緒多、性子急、做事同�
 ['舊傷的痧','顏色較暗，單看一次很難判斷，要有前後照片對比。','Q8pcuNXLedM,腰部舊傷的痧,2:56;LvLj9PNEe4Y,陳年舊傷會進步嗎,3:00']].map(p=>`<details><summary>${p[0]}</summary><p>${p[1]}</p><div class="vl">${vc(p[2])}</div></details>`).join('');
 $('#sv').innerHTML=vc('a45EB5I9Ydw,5種常見痧種,1:00;a4R3ciOdxbM,痧不是越深越好,0:47;uVoEibN59cY,肝膽脾胃痧圖分析,0:58;uGNqqodR_i8,科學刮痧的八部思維,47:24;3oHZdSWZfaU,什麼是疲勞痧,1:00:51');
 $('#sig').innerHTML=[['Dgzrgt4nheT','後頸和上背出痧多、顏色鮮紅','老師連到睡眠、燥熱和內衣太緊'],['DhFtHBcI5kJ','胃部反射區較模糊','老師提醒定時吃飯、細嚼慢嚥'],['DhAjgvXh7gu','少見的痧圖與胃部不適','個案本來就有就醫診斷，不是靠痧圖判斷']].map(x=>card({ig:x[0],t:x[1],k:'痧',n:x[2]})).join('');
+// 痧圖部位按鈕：[部位, 左右, 按鈕高度, 圓點 x, 圓點 y]
+const ZB=[['neck','l',110,-13,124],['ax','l',265,-65,275],['arm','l',400,-127,355],['sac','l',560,-38,418],['sh','r',150,68,195],['th','r',275,16,238],['low','r',400,34,332],['leg','r',600,50,600],['chest','r',190,44,200],['groin','l',545,-42,421]];
 let sz='sh';
-function sha(){const z=SZ.find(x=>x.id===sz),half=BODY.map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+handSvg(z.s==='f')+(z.s==='b'?OCC:SKF)+SZ.filter(x=>x.s===z.s).map(x=>`<path class="z${x.id===sz?' on':''}" data-sz="${x.id}" d="${smooth(x.p)}"><title>${x.n}</title></path>`).join('');
- const f=$('#sfig');f.setAttribute('viewBox','-150 -6 300 478');f.innerHTML=`${HEAD}<g>${half}</g><g transform="scale(-1 1)">${half}</g>${z.s==='f'?EYL:SAG}`;
- $('#zk').innerHTML=SZ.map(x=>`<button data-sz="${x.id}" aria-pressed="${x.id===sz}">${x.n}</button>`).join('');
+function sha(){const z=SZ.find(x=>x.id===sz),F=z.s==='f',half=(F?[BODY[0],BODY[1],LEGF]:BODY).map(p=>`<path class="body" d="${smooth(p)}"/>`).join('')+(F?FOOT:'')+handSvg(F)+(F?SKF+KNEE:OCC)+SZ.filter(x=>x.s===z.s).map(x=>`<path class="z${x.id===sz?' on':''}" data-sz="${x.id}" d="${smooth(x.p)}"><title>${x.n}</title></path>`).join('')+(F?PALM+FTOP:'');
+ // 固定顯示全身，正背面用按鈕切換
+ const L=ZB.filter(b=>SZ.find(x=>x.id===b[0]).s===z.s),e=b=>b[1]==='l'?-174:174,nm=b=>SZ.find(x=>x.id===b[0]).n;
+ $('#szm').innerHTML=`<svg viewBox="-380 -6 760 842" role="img" aria-label="${F?'正面':'背面'}人體與痧圖部位">${HEAD}<g>${half}</g><g transform="scale(-1 1)">${half}</g>${F?EYL:SAG}${L.map(b=>{const a=b[0]===sz;return`<g class="dot" data-sz="${b[0]}"><path d="M${e(b)} ${b[2]}L${b[3]} ${b[4]}" stroke="${a?'#ffd84a':'#f3c9c4'}" stroke-width="${a?5:2.5}" ${a?'':'opacity=".75"'}/><circle cx="${b[3]}" cy="${b[4]}" r="24" fill="transparent"/><circle cx="${b[3]}" cy="${b[4]}" r="${a?13:9}" fill="${a?'#ffd84a':'#fff'}" stroke="#4a0d18" stroke-width="3"/></g>`}).join('')}</svg>`+L.map(b=>`<button class="${b[1]}" data-sz="${b[0]}" style="top:${(b[2]+6)/8.42}%" aria-pressed="${b[0]===sz}">${nm(b)}</button>`).join('');
+ $('#zs').innerHTML=[['b','背面'],['f','正面']].map(([k,n])=>`<button data-zs="${k}" aria-pressed="${k===z.s}">${n}</button>`).join('');
  const row=(a,b)=>b?`<div><dt>${a}</dt><dd>${b}</dd></div>`:'';
  $('#zi').innerHTML=`<h3>${z.n}</h3><dl>${row('姿勢與循環',z.b)+row('反射區說法',z.f)+row('情緒說法',z.e)+row('老師建議',z.d)}</dl><h3 style="font-size:18px;font-weight:700">個案講解</h3><div class="vl">${vc(z.v)}</div><p style="font-size:14px;color:var(--dim)">反射區和情緒說法出自老師個人的判讀系統，只當背景認識，不拿來判斷個案的健康。</p>`}
 sha();
@@ -766,7 +771,7 @@ $('#share').onclick=async()=>{
 document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-id],[data-sz],[data-sy]');if(!t)return;const d=t.dataset;
  if(d.v)go(d.v);else if(d.zm){if(d.zm==='re'){st.z=0;lz=-1;draw()}else{const b=$('#fig').getBoundingClientRect();zoomBy(d.zm==='in'?1.5:1/1.5,b.left+b.width/2,b.top+b.height/2)}}
- else if(d.ss){ss=d.ss;if(!SB.some(b=>b[0]===sy&&b[1]===ss))sy=ss==='f'?4:0;symp()}else if(d.sy){sy=+d.sy;symp()}else if(d.sz){sz=d.sz;sha()}else if('vk' in d){vk=d.vk;vids()}else if(d.s){st.s=d.s;draw()}else if(d.l){st.l=+d.l;draw()}else if(d.z){st.z=+d.z;lz=-1;if(st.z>6){st.l=0;if(st.z===7)st.s='f';if(st.v!=='quiz'&&by[st.id].r!==st.z){st.s='f';pick({7:'mass',8:'palm',9:'fdor'}[st.z]);return}}draw()}
+ else if(d.ss){ss=d.ss;if(!SB.some(b=>b[0]===sy&&b[1]===ss))sy=ss==='f'?4:0;symp()}else if(d.sy){sy=+d.sy;symp()}else if(d.sz){sz=d.sz;sha()}else if(d.zs){if(SZ.find(x=>x.id===sz).s!==d.zs){sz=d.zs==='f'?'chest':'sh';sha()}}else if('vk' in d){vk=d.vk;vids()}else if(d.s){st.s=d.s;draw()}else if(d.l){st.l=+d.l;draw()}else if(d.z){st.z=+d.z;lz=-1;if(st.z>6){st.l=0;if(st.z===7)st.s='f';if(st.v!=='quiz'&&by[st.id].r!==st.z){st.s='f';pick({7:'mass',8:'palm',9:'fdor'}[st.z]);return}}draw()}
  else if(d.id){if(st.v==='quiz'){if(Q.k===1)answer(d.id)}else pick(d.id)}
  else if(d.go){pick(d.go,1);if(st.v!=='map')go('map');else scrollTo({top:0,behavior:'smooth'})}
  else if(d.pic){gc('pic-'+d.pic,d.pic==='save'?'恭喜圖：儲存':'恭喜圖：分享',1);picDo(d.pic)}else if(d.rs){const t=new Date(),k=`${t.getFullYear()} 年 ${t.getMonth()+1} 月 ${t.getDate()} 日`;MQ.forEach(m=>delete mem[m.id]);mem._r=mem._r||{};(qg?[qg]:Z.map((z,i)=>i)).forEach(i=>mem._r['z'+i]=k);save();ask();$('#stage').scrollIntoView()}else if(d.qg){qg=+d.qg;MQ=MA.filter(m=>inG(m,qg));ask()}else if(d.mode){st.mode=+d.mode;ask()}else if(d.a)answer(d.a)
